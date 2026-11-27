@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neonmem SDK — a memory file served to an agent</title>
+<meta name="description" content="Neonmem SDK serves a .neonmem memory file to any MCP client and carries a command line for building one: import documents, record decisions, ask questions.">
+<link rel="canonical" href="https://neonmem.com/sdk/">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site-1.css">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://neonmem.com/sdk/">
+<meta property="og:title" content="Neonmem SDK 0.1.0">
+<meta property="og:description" content="A .neonmem memory file served to any MCP client, with a command line for building one.">
+<meta property="og:site_name" content="Neonmem">
+</head>
+<body>
+
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="/"><img class="mark" src="/assets/logo.svg" alt="" width="22" height="22"> Neonmem</a>
+		<nav aria-label="Products">
+			<a href="/server/">Server</a>
+			<a href="/workspace/">Workspace</a>
+			<a href="/sdk/" aria-current="page">SDK</a>
+			<a href="/#releases">Releases</a>
+		</nav>
+		<div class="right">
+			<a class="btn primary small" href="#download">Download</a>
+		</div>
+	</div>
+</header>
+
+<main>
+	<section class="hero product">
+		<div class="wrap">
+			<a class="banner" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/sdk-v0.1.0"><b>Version 0.1.0</b> released October 25, 2026. Release notes →</a>
+			<p class="eyebrow">Neonmem SDK</p>
+			<h1>A memory file, served to an agent</h1>
+			<p class="lead">A <code>.neonmem</code> file is the memory an agent talks to. The SDK serves that file over MCP to any client that speaks it, and carries a command line for building one.</p>
+			<div class="actions">
+				<a class="btn primary" href="#download">Download</a>
+				<a class="btn secondary" href="#use">How to use it</a>
+			</div>
+		</div>
+	</section>
+
+	<section id="use">
+		<div class="wrap">
+			<div class="split">
+				<div>
+					<h2>How to use it</h2>
+					<p class="muted">The file holds a project's memories, the typed links between them, their vectors and every passage imported into it. Embedding, search, ranking, decay and consolidation happen inside; copying the file copies the memory.</p>
+					<ol class="steps" style="margin-top:24px">
+						<li><div><h3>Download</h3><p class="muted">The archive from the release page: 61 MB, Windows x64.</p></div></li>
+						<li><div><h3>Unzip</h3><p class="muted">Anywhere. The runtime is inside the folder, and deleting the folder removes everything it fetched.</p></div></li>
+						<li><div><h3>Connect</h3><p class="muted"><code>neonmem mcp-config &lt;project&gt;</code> prints the client configuration with this folder's paths resolved; <code>--write</code> merges it into the project's <code>.mcp.json</code>.</p></div></li>
+						<li><div><h3>Build a memory</h3><p class="muted">Import documents and code, record decisions and their reasons, then ask it questions.</p></div></li>
+					</ol>
+				</div>
+				<pre><span class="c"># a memory for a project, from its documents</span>
+neonmem init . --name "the ops runbook"
+neonmem import ./docs --topics tenancy,authentication
+
+<span class="c"># a decision, with its reason</span>
+neonmem decided "staging deploys go through the gateway" \
+  --because "rate limits are enforced there"
+
+<span class="c"># ask it</span>
+neonmem ask "which tenant does staging use?"
+
+<span class="c"># serve it to an agent</span>
+neonmem mcp-config .</pre>
+			</div>
+		</div>
+	</section>
+
+	<section class="alt">
+		<div class="wrap">
+			<h2>What an agent is told</h2>
+			<div class="grid three" style="margin-top:20px">
+				<div class="card tile"><h3>The order to consult it</h3><p>On connect, the agent is told to ask the memory first and which part is the project's own record rather than a passage quoted from an imported document.</p></div>
+				<div class="card tile"><h3>What the file is</h3><p>A cartridge can declare its name, contents and how to cite it, and is introduced to the agent by that description.</p></div>
+				<div class="card tile"><h3>Output for scripts</h3><p>Every command takes <code>--json</code>; results go to standard output and progress to standard error, so piping stays safe.</p></div>
+			</div>
+		</div>
+	</section>
+
+	<section id="download">
+		<div class="wrap">
+			<h2>Download Neonmem SDK 0.1.0</h2>
+			<p class="section-intro">Windows x64, runtime included, under the PolyForm Noncommercial License 1.0.0. The embedding model is fetched once per machine on first use. The same engine runs inside Neonmem Workspace; for a team, <a href="/server/">Neonmem Server</a> serves many such memories.</p>
+			<div class="actions">
+				<a class="btn primary" href="https://github.com/neonmem-lab/neonmem-app/releases/download/sdk-v0.1.0/neonmem-sdk-0.1.0-win32-x64.zip">Download (.zip)</a>
+				<a class="btn secondary" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/sdk-v0.1.0">Release notes</a>
+			</div>
+		</div>
+	</section>
+</main>
+
+<footer>
+	<div class="wrap">
+		<div class="cols">
+			<div>
+				<a class="brand" href="/"><img class="mark" src="/assets/logo.svg" alt="" width="22" height="22"> Neonmem</a>
+				<p style="margin-top:12px">Project memory for coding agents.</p>
+			</div>
+			<div><h4>Products</h4><ul><li><a href="/server/">Server</a></li><li><a href="/workspace/">Workspace</a></li><li><a href="/sdk/">SDK</a></li></ul></div>
+			<div><h4>Server docs</h4><ul><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/OPERATIONS.md">Operations guide</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/CLI.md">CLI reference</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/LONGMEMEVAL.md">Retrieval results</a></li></ul></div>
+			<div><h4>Releases</h4><ul><li><a href="https://github.com/neonmem-lab/neonmem-app/releases">All releases</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/LICENSE">Licence</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/COMMERCIAL.md">Commercial use</a></li></ul></div>
+		</div>
+		<div class="legal"><span>© 2026 Neonmem. PolyForm Noncommercial License 1.0.0; commercial use under a separate licence.</span><span>neonmem.com</span></div>
+	</div>
+</footer>
+</body>
+</html>

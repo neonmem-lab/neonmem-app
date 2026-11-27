@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neonmem Server — shared project memory for a team's agents</title>
+<meta name="description" content="Neonmem Server holds a team's brains. Agents connect over MCP, ask before they act and record what they learn; people manage the same brains from a browser console and a command line.">
+<link rel="canonical" href="https://neonmem.com/server/">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site-1.css">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://neonmem.com/server/">
+<meta property="og:title" content="Neonmem Server 1.0.0">
+<meta property="og:description" content="Shared project memory for a team's agents: brains, dynasties, roles, an MCP endpoint, a console and a command line.">
+<meta property="og:site_name" content="Neonmem">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Neonmem Server",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, Linux, macOS",
+  "softwareVersion": "1.0.0",
+  "url": "https://neonmem.com/server/",
+  "downloadUrl": "https://github.com/neonmem-lab/neonmem-app/releases/download/server-v1.0.0/neonmem-server-1.0.0-windows-x64.zip"
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="/"><img class="mark" src="/assets/logo.svg" alt="" width="22" height="22"> Neonmem</a>
+		<nav aria-label="Products">
+			<a href="/server/" aria-current="page">Server</a>
+			<a href="/workspace/">Workspace</a>
+			<a href="/sdk/">SDK</a>
+			<a href="/#releases">Releases</a>
+		</nav>
+		<div class="right">
+			<a class="btn primary small" href="#download">Download</a>
+		</div>
+	</div>
+</header>
+
+<main>
+	<section class="hero product">
+		<div class="wrap">
+			<a class="banner" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.0.0"><b>Version 1.0.0</b> released November 27, 2026. Release notes →</a>
+			<p class="eyebrow">Neonmem Server</p>
+			<h1>Shared project memory for a team's agents</h1>
+			<p class="lead">One server holds a team's brains. Agents connect over MCP, ask before they act and record what they learn; people manage the same brains from a browser console and a command line.</p>
+			<div class="actions">
+				<a class="btn primary" href="#download">Download</a>
+				<a class="btn secondary" href="#get-started">Get started</a>
+				<a class="btn secondary" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.0.0">Release notes</a>
+			</div>
+			<figure style="margin-top:44px">
+				<div class="shot"><img src="/assets/server/console.png" width="1360" height="900" alt="The Neonmem Server console with the dynasty switch set to one dynasty: its two brains in the table, and below them the dynasty drawn as a tree, a project brain under the team brain it inherits from."></div>
+				<figcaption>The console, switched to one dynasty: the project brain sits under the team brain whose rules it inherits.</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section id="get-started">
+		<div class="wrap">
+			<h2>Get started</h2>
+			<p class="section-intro">From the zip to an agent asking its first question takes five steps.</p>
+			<ol class="steps">
+				<li>
+					<div>
+						<h3>Download and unzip</h3>
+						<p class="muted">The Windows x64 zip carries its own Java runtime. The portable zip runs on any system with Java 25 or later.</p>
+						<pre><span class="c"># Windows: unzip neonmem-server-1.0.0-windows-x64.zip</span>
+<span class="c"># Linux, macOS: unzip neonmem-server-1.0.0.zip</span>
+cd neonmem-server-1.0.0</pre>
+					</div>
+				</li>
+				<li>
+					<div>
+						<h3>Add the embedding model</h3>
+						<p class="muted">The server embeds text with IBM Granite Embedding 30M English. Download <code>model.onnx</code>, <code>tokenizer.json</code>, <code>tokenizer_config.json</code>, <code>config.json</code> and <code>special_tokens_map.json</code> from <a href="https://huggingface.co/ibm-granite/granite-embedding-30m-english/tree/main">huggingface.co/ibm-granite/granite-embedding-30m-english</a> into one folder, then name it in <code>config/application.properties</code>:</p>
+						<pre><span class="k">neonmem.model-dir</span>=/opt/models/granite-embedding-30m-english</pre>
+					</div>
+				</li>
+				<li>
+					<div>
+						<h3>Start the server</h3>
+						<p class="muted">It listens on port 7700 for HTTP and 7443 for HTTPS, and keeps its brains in <code>data/</code>.</p>
+						<pre><span class="c"># Windows</span>
+bin\neonmem.bat
+<span class="c"># Linux, macOS</span>
+bin/neonmem.sh</pre>
+					</div>
+				</li>
+				<li>
+					<div>
+						<h3>Create the first admin</h3>
+						<p class="muted">The first account is created on the server's machine: <code>add-user</code> asks for a name and a password and writes the account, and the running server reads it at its next request.</p>
+						<pre>$ bin/add-user.sh
+
+Username [admin] :
+Password :
+Re-enter Password :
+Is 'admin' a server admin, who can create brains and users? (yes/no) [yes] :
+Added user 'admin' (server admin) to data/identity.enc.</pre>
+					</div>
+				</li>
+				<li>
+					<div>
+						<h3>Connect an agent</h3>
+						<p class="muted">Sign in at <code>http://localhost:7700</code>, open a brain, and choose <b>Connect an agent</b>. The page issues a token for that brain and writes the configuration for Claude Code, Claude Desktop, Cursor and VS Code. The agent then has one tool, <code>neonmem</code>:</p>
+						<pre><span class="k">ask</span>       the standing rules, dead ends, record and documents that bear on a question
+<span class="k">remember</span>  a decision, rule, dead end, plan or observation, recorded in the brain
+<span class="k">status</span>    what the brain holds</pre>
+					</div>
+				</li>
+			</ol>
+		</div>
+	</section>
+
+	<section id="features" class="alt">
+		<div class="wrap">
+			<h2>What the server does</h2>
+			<p class="section-intro">Every function is available from the console, the command line and the HTTP API, which share one management model.</p>
+			<div class="grid three">
+				<div class="card tile"><h3>Brains</h3><p>Each brain is one <code>.neonmem</code> cartridge with an append log. A server holds many; a brain from Neonmem Workspace or the SDK is uploaded as it is.</p></div>
+				<div class="card tile"><h3>Dynasties</h3><p>Brains in a tree. A project's agent is answered from the project and then its ancestors, and a newer rule in the nearer brain overrides an older one on the same subject.</p></div>
+				<div class="card tile"><h3>Roles and agent tokens</h3><p>Reader, writer, admin and owner per brain. An agent token is bound to one brain and is capped by the role its issuer holds at the time of each request.</p></div>
+				<div class="card tile"><h3>Uploads</h3><p>Files and whole folders from the browser or the command line, PDFs page by page, memories as JSON, and public git repositories from hosts an admin allows.</p></div>
+				<div class="card tile"><h3>Process layer</h3><p>Decay, plasticity, consolidation of near-duplicates, promotion of passages that keep answering, revision and a nightly replay. Changes that need a decision become proposals.</p></div>
+				<div class="card tile"><h3>Reports</h3><p>What a brain is asked, which questions it could not answer, who asks, and the health of its memories.</p></div>
+				<div class="card tile"><h3>Brain views</h3><p>A 3D view of the brain, a graph of memories and edges, a memory browser and the imported passages with their sources.</p></div>
+				<div class="card tile"><h3>Operations</h3><p>Backups while running, restore of one brain or the whole server, TLS, per-address rate limits and an audit log of every change.</p></div>
+				<div class="card tile"><h3>Command line</h3><p>A prompt modelled on application-server CLIs: <code>cd</code> and <code>ls</code> over the management model, operations, and every brain command. On the server's machine it signs in through local authentication.</p></div>
+			</div>
+		</div>
+	</section>
+
+	<section id="answers">
+		<div class="wrap">
+			<div class="split">
+				<div>
+					<p class="eyebrow">How an answer is put together</p>
+					<h2>Rules first, then dead ends, then the record</h2>
+					<p class="muted">An <code>ask</code> embeds the question once and gathers, from the brain and each of its ancestors, nearest first:</p>
+					<dl class="rows">
+						<dt>standing rules</dt><dd>the rules that bear on the question, with what they override</dd>
+						<dt>dead ends</dt><dd>approaches recorded as tried and failed, with their cause</dd>
+						<dt>record</dt><dd>decisions, conclusions and observations above the score floors</dd>
+						<dt>documents</dt><dd>imported passages, quoted and cited, kept apart from the project's own record</dd>
+					</dl>
+					<p class="muted" style="margin-top:16px">When nothing clears the floors, the nearest memory is given and the answer says it is a weak match.</p>
+				</div>
+				<figure>
+					<div class="shot"><img src="/assets/server/brain-3d.png" width="1360" height="900" loading="lazy" alt="The 3D brain view of a brain in the Neonmem Server console: memories as glowing points inside translucent shells, linked by edges."></div>
+					<figcaption>The 3D brain view. Memories pulse as agents recall them.</figcaption>
+				</figure>
+			</div>
+		</div>
+	</section>
+
+	<section id="cli" class="alt">
+		<div class="wrap">
+			<div class="split">
+				<div>
+					<h2>The command line</h2>
+					<p class="muted"><code>bin/neonmem-cli</code> opens a prompt that shows the server and the node of the management model it is at. Scripts pass commands with <code>--command</code>, <code>--commands</code> or <code>--file</code> and sign in once per run.</p>
+					<p><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/CLI.md">CLI reference →</a></p>
+				</div>
+				<pre>$ bin/neonmem-cli.sh --connect
+Connected to localhost:7700 as $local (local authentication)
+[neonmem@localhost:7700 /] ls brain
+handbook
+payments
+[neonmem@localhost:7700 /] cd brain=payments
+[neonmem@localhost:7700 /brain=payments] upload ./runbooks
+Uploaded 14 files; importing...
+[neonmem@localhost:7700 /brain=payments] :backup
+[neonmem@localhost:7700 /brain=payments] quit</pre>
+			</div>
+			<figure style="margin-top:40px">
+				<div class="shot"><img src="/assets/server/management.png" width="1360" height="900" loading="lazy" alt="The management page: the resource tree of brains, processes, dynasties and backups on the left, and a brain's attributes on the right."></div>
+				<figcaption>The management model in the browser: the same addresses and operations the command line uses.</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section id="retrieval">
+		<div class="wrap">
+			<h2>Measured retrieval</h2>
+			<p class="section-intro">LongMemEval (Wu et al., ICLR 2025) labels the sessions and turns of a long chat history that hold each answer. These figures measure retrieval only: whether the labelled evidence ranks in the first five. The same 30M-parameter embedder is used for every arm.</p>
+			<div class="table-wrap">
+				<table>
+					<thead><tr><th>Dataset</th><th>Level</th><th class="num">BM25</th><th class="num">Cosine</th><th class="num">Neonmem</th></tr></thead>
+					<tbody>
+						<tr><td>LongMemEval_S, about 50 sessions per question</td><td>session, recall@5</td><td class="num">0.943</td><td class="num">0.945</td><td class="num"><strong>0.976</strong></td></tr>
+						<tr><td></td><td>turn, recall@5</td><td class="num">0.821</td><td class="num">0.838</td><td class="num"><strong>0.881</strong></td></tr>
+						<tr><td>LongMemEval_M, about 500 sessions per question</td><td>session, recall@5</td><td class="num">0.883</td><td class="num">0.811</td><td class="num"><strong>0.900</strong></td></tr>
+						<tr><td></td><td>session, all evidence in the first 5</td><td class="num"><strong>0.706</strong></td><td class="num">0.568</td><td class="num">0.685</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="muted" style="margin-top:14px">419 questions scored per dataset. On the larger haystack BM25 finds all of a question's evidence more often than Neonmem does; the method, every arm and the limits are in the <a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/LONGMEMEVAL.md">retrieval results</a>.</p>
+		</div>
+	</section>
+
+	<section id="download" class="alt">
+		<div class="wrap">
+			<h2>Download Neonmem Server 1.0.0</h2>
+			<p class="section-intro">Released November 27, 2026, under the PolyForm Noncommercial License 1.0.0; commercial use needs a <a href="https://github.com/neonmem-lab/neonmem-app/blob/main/COMMERCIAL.md">commercial licence</a>.</p>
+			<div class="grid two">
+				<div class="card">
+					<p class="tag">Windows x64</p>
+					<h3>With Java runtime</h3>
+					<p>Unzip and run. 122 MB.</p>
+					<pre style="font-size:11.5px">sha256 1ff7407af527fff5d7cf631f64ed837c
+       f056f8c0e23ca8c1ce539e7401bcf0c7</pre>
+					<div class="actions" style="margin-top:16px"><a class="btn primary" href="https://github.com/neonmem-lab/neonmem-app/releases/download/server-v1.0.0/neonmem-server-1.0.0-windows-x64.zip">Download (.zip)</a></div>
+				</div>
+				<div class="card">
+					<p class="tag">Any system</p>
+					<h3>Portable</h3>
+					<p>Runs with Java 25 or later from <code>JAVA_HOME</code> or the PATH. 86 MB.</p>
+					<pre style="font-size:11.5px">sha256 2fff0040b9453ce9c36e05493ef3afe6
+       ba7e699383878a7251d1d4a3874b9f7f</pre>
+					<div class="actions" style="margin-top:16px"><a class="btn primary" href="https://github.com/neonmem-lab/neonmem-app/releases/download/server-v1.0.0/neonmem-server-1.0.0.zip">Download (.zip)</a></div>
+				</div>
+			</div>
+			<h3 style="margin:44px 0 12px">Requirements</h3>
+			<dl class="rows">
+				<dt>system</dt><dd>Windows x64 with the runtime zip; Windows, Linux or macOS with Java 25 or later for the portable zip</dd>
+				<dt>memory</dt><dd>about 400 MB with the embedding model loaded and a brain of 760 memories open; brains are opened on demand</dd>
+				<dt>ports</dt><dd>7700 (HTTP) and 7443 (HTTPS), set in <code>config/application.properties</code></dd>
+				<dt>model</dt><dd>IBM Granite Embedding 30M English, 121 MB, downloaded once</dd>
+			</dl>
+			<p style="margin-top:24px"><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/OPERATIONS.md">Operations guide →</a> &nbsp; <a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/CLI.md">CLI reference →</a></p>
+		</div>
+	</section>
+</main>
+
+<footer>
+	<div class="wrap">
+		<div class="cols">
+			<div>
+				<a class="brand" href="/"><img class="mark" src="/assets/logo.svg" alt="" width="22" height="22"> Neonmem</a>
+				<p style="margin-top:12px">Project memory for coding agents.</p>
+			</div>
+			<div><h4>Products</h4><ul><li><a href="/server/">Server</a></li><li><a href="/workspace/">Workspace</a></li><li><a href="/sdk/">SDK</a></li></ul></div>
+			<div><h4>Server docs</h4><ul><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/OPERATIONS.md">Operations guide</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/CLI.md">CLI reference</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/LONGMEMEVAL.md">Retrieval results</a></li></ul></div>
+			<div><h4>Releases</h4><ul><li><a href="https://github.com/neonmem-lab/neonmem-app/releases">All releases</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/LICENSE">Licence</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/COMMERCIAL.md">Commercial use</a></li></ul></div>
+		</div>
+		<div class="legal"><span>© 2026 Neonmem. PolyForm Noncommercial License 1.0.0; commercial use under a separate licence.</span><span>neonmem.com</span></div>
+	</div>
+</footer>
+</body>
+</html>

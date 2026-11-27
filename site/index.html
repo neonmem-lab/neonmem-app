@@ -3,392 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neonmem Workspace</title>
-<meta name="description" content="Neonmem Workspace is a vibecode-centric IDE. Generation runs on models built into the editor; a memory slot loads a Neonmem cartridge holding the project's accumulated experience.">
+<title>Neonmem — project memory for coding agents</title>
+<meta name="description" content="Neonmem keeps a software project's decisions, rules, dead ends and plans as a typed memory graph, and answers an agent's questions from it. A self-hosted server, a desktop IDE and an SDK.">
 <link rel="canonical" href="https://neonmem.com/">
-<meta name="robots" content="index,follow">
-<meta name="theme-color" content="#0a0c11">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site-1.css">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://neonmem.com/">
-<meta property="og:title" content="Neonmem Workspace">
-<meta property="og:description" content="A vibecode-centric IDE. Generation runs on inbuilt models; a memory slot loads a Neonmem cartridge holding the project's accumulated experience.">
-<meta property="og:site_name" content="Neonmem Workspace">
+<meta property="og:title" content="Neonmem — project memory for coding agents">
+<meta property="og:description" content="A project's decisions, rules, dead ends and plans, kept as a typed memory graph and answered from. Server, Workspace and SDK.">
+<meta property="og:site_name" content="Neonmem">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Neonmem Workspace">
-<meta name="twitter:description" content="A vibecode-centric IDE with inbuilt models and a memory slot for Neonmem cartridges.">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Neonmem Workspace",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Windows",
-  "description": "A vibecode-centric IDE. Generation runs on models built into the editor. A memory slot loads a Neonmem cartridge: a single file holding a typed memory graph with built-in vector storage, which the agent consults per turn.",
-  "url": "https://neonmem.com/",
-  "downloadUrl": "https://github.com/neonmem-lab/neonmem-app/releases/download/v1.2.9/neonmem-workspace-1.2.9-Setup.exe",
-  "softwareVersion": "1.2.9",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-}
-</script>
-
-<style>
-	:root {
-		--bg: #0a0c11; --bg-2: #0d1017; --panel: #11141c; --hair: #1c212c;
-		--ink: #e7eaf1; --ink-dim: #9aa3b4; --ink-faint: #6b7383;
-		--accent: #2f81f7; --accent-soft: #1e2a3f; --node-a: #57d9a3; --node-b: #4ac3ff; --node-c: #f2b45c;
-		--mono: ui-monospace, "Cascadia Code", "Cascadia Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
-		--sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, sans-serif;
-	}
-	* { box-sizing: border-box; }
-	html { scroll-behavior: smooth; }
-	body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-	@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-	.wrap { max-width: 1060px; margin: 0 auto; padding: 0 28px; }
-	a { color: var(--accent); text-decoration: none; }
-	a:hover { text-decoration: underline; }
-	:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
-
-	header.nav { position: sticky; top: 0; z-index: 20; background: rgba(10,12,17,0.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--hair); }
-	.nav .wrap { display: flex; align-items: center; gap: 28px; height: 60px; }
-	.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: 0.2px; color: var(--ink); }
-	.brand .mark { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #7fb6ff, var(--accent) 60%, #123 100%); box-shadow: 0 0 12px rgba(47,129,247,0.7); }
-	.nav nav { margin-left: auto; display: flex; gap: 26px; }
-	.nav nav a { color: var(--ink-dim); font-size: 14px; }
-	.nav nav a:hover { color: var(--ink); text-decoration: none; }
-
-	section { padding: 96px 0; border-top: 1px solid var(--hair); }
-	section:first-of-type { border-top: none; }
-	.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
-	h1 { font-size: clamp(38px, 6vw, 62px); line-height: 1.04; letter-spacing: -1.2px; margin: 0 0 8px; text-wrap: balance; font-weight: 650; }
-	h2 { font-size: clamp(26px, 3.4vw, 34px); letter-spacing: -0.6px; margin: 0 0 20px; text-wrap: balance; font-weight: 620; }
-	h3 { font-size: 17px; margin: 0 0 6px; font-weight: 600; }
-	p { margin: 0 0 18px; }
-	.lead { font-size: clamp(18px, 2vw, 21px); color: var(--ink); max-width: 60ch; }
-	.dim { color: var(--ink-dim); }
-	.measure { max-width: 68ch; }
-
-	.hero { position: relative; padding-top: 84px; }
-	.hero .kicker { font-size: clamp(20px, 2.4vw, 26px); color: var(--ink-dim); font-weight: 400; margin: 0 0 26px; letter-spacing: -0.3px; }
-
-	/* framed app screenshots */
-	.shot { border: 1px solid var(--hair); border-radius: 12px; overflow: hidden; background: var(--bg-2); box-shadow: 0 30px 80px -34px rgba(0,0,0,0.85), 0 0 0 1px rgba(47,129,247,0.06); }
-	.shot img { display: block; width: 100%; height: auto; }
-	.hero-shot { margin-top: 48px; box-shadow: 0 50px 120px -40px rgba(23,63,140,0.45), 0 24px 70px -30px rgba(0,0,0,0.85); }
-	.shot-cap { font-family: var(--mono); font-size: 12.5px; color: var(--ink-faint); margin: 14px 2px 0; letter-spacing: 0.2px; }
-	.shot-cap b { color: var(--ink-dim); font-weight: 600; }
-	figure { margin: 0; }
-
-	.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-	.card { background: var(--panel); border: 1px solid var(--hair); border-radius: 12px; padding: 22px 24px; }
-	.card h3 { color: var(--ink); }
-	.card p { margin: 0; color: var(--ink-dim); font-size: 15px; }
-	.spec { font-family: var(--mono); font-size: 13px; line-height: 1.9; color: var(--ink-dim); background: var(--bg-2); border: 1px solid var(--hair); border-radius: 12px; padding: 20px 22px; overflow-x: auto; }
-	.spec b { color: var(--ink); font-weight: 600; }
-	.spec .k { color: var(--node-b); }
-	.formula { font-family: var(--mono); font-size: clamp(17px, 2.4vw, 22px); color: var(--ink); background: var(--accent-soft); border: 1px solid #294064; border-radius: 12px; padding: 22px 26px; margin: 22px 0; letter-spacing: 0.3px; overflow-x: auto; }
-	ul.tiers { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-	ul.tiers li { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--hair); }
-	ul.tiers li:first-child { border-top: none; }
-	ul.tiers .t { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 0.4px; }
-	ul.tiers .d { color: var(--ink-dim); font-size: 15px; }
-
-	.journey-lead { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
-	.trace { list-style: none; padding: 0; margin: 0; }
-	.trace li { position: relative; padding: 0 0 26px 30px; border-left: 1px solid var(--hair); }
-	.trace li:last-child { border-left-color: transparent; padding-bottom: 0; }
-	.trace li::before { content: ""; position: absolute; left: -5px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px rgba(47,129,247,0.8); }
-	.trace .type { font-family: var(--mono); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-faint); }
-	.trace .what { color: var(--ink); margin: 2px 0 0; }
-	.trace .type.warn { color: #f2727b; }
-	.trace .type.rule { color: var(--node-c); }
-	.trace .type.recall { color: var(--node-a); }
-	.trace li.warn::before { background: #f2727b; box-shadow: 0 0 8px rgba(242,114,123,0.8); }
-	.trace li.rule::before { background: var(--node-c); box-shadow: 0 0 8px rgba(242,180,92,0.8); }
-	.trace li.recall::before { background: var(--node-a); box-shadow: 0 0 8px rgba(87,217,163,0.8); }
-	.arc { display: grid; gap: 56px; margin-top: 10px; }
-	.act-row { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: center; }
-	.act-row.rev .act-body { order: 2; }
-	.act-row.solo { grid-template-columns: 1fr; }
-	.act-h { font-family: var(--mono); font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--ink-dim); margin: 0 0 14px; }
-	.act-h b { color: var(--accent); font-weight: 600; }
-	.act-figure { margin: 0; }
-	.arc-close { margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--hair); color: var(--ink-dim); }
-
-	.dl { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 26px 0 10px; }
-	.btn { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #fff; font-weight: 600; padding: 14px 24px; border-radius: 10px; font-size: 15px; }
-	.btn:hover { background: #4a90f8; text-decoration: none; }
-	.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--hair); }
-	.btn.ghost:hover { background: var(--panel); }
-	.soon { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 22px; color: var(--ink-faint); font-size: 14px; }
-	.soon span { font-family: var(--mono); }
-
-	footer { border-top: 1px solid var(--hair); padding: 40px 0; color: var(--ink-faint); font-size: 13px; }
-	footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-	footer a { color: var(--ink-dim); }
-
-	@media (max-width: 820px) {
-		.cols, .journey-lead, .act-row { grid-template-columns: 1fr; gap: 22px; }
-		.act-row.rev .act-body { order: 0; }
-		.nav nav { display: none; }
-		section { padding: 72px 0; }
-	}
-</style>
 </head>
 <body>
 
-<header class="nav">
+<header class="top">
 	<div class="wrap">
-		<a class="brand" href="#about"><span class="mark"></span> Neonmem Workspace</a>
-		<nav>
-			<a href="#about">About</a>
-			<a href="#cartridge">Cartridge</a>
-			<a href="#capabilities">Agent</a>
-			<a href="#journey">Session</a>
-			<a href="#download">Download</a>
-			<a href="#sdk">SDK</a>
+		<a class="brand" href="/"><img class="mark" src="/assets/logo.svg" alt="" width="22" height="22"> Neonmem</a>
+		<nav aria-label="Products">
+			<a href="/server/">Server</a>
+			<a href="/workspace/">Workspace</a>
+			<a href="/sdk/">SDK</a>
+			<a href="#releases">Releases</a>
 		</nav>
+		<div class="right">
+			<a class="btn primary small" href="/server/#get-started">Get started</a>
+		</div>
 	</div>
 </header>
 
 <main>
-	<section id="about" class="hero">
+	<section class="hero">
 		<div class="wrap">
-			<h1>Neonmem Workspace</h1>
-			<p class="kicker">A vibecode-centric IDE built on inbuilt models.</p>
-			<p class="lead">Generation runs on models shipped inside the editor. A memory slot accepts a Neonmem cartridge, which supplies the agent with the accumulated experience of the project at retrieval time.</p>
-			<p class="dim measure">Memory takes two forms. A cartridge is a single file holding a typed graph of nodes, edges and quantized vectors, consulted per turn. A binary slot holds the same domain material compiled into model KV-state and restored at load, so it applies without occupying the context window.</p>
-			<figure class="hero-shot-wrap">
-				<div class="shot hero-shot"><img src="https://cdn.jsdelivr.net/gh/neonmem-lab/neonmem-app@main/assets/workspace/home.png" width="1440" height="900" alt="Neonmem Workspace: the Brain memory visualiser on the left, the project's memory Home in the centre showing the Labyrinth project's decisions and active plans, and the agent panel on the right."></div>
-				<figcaption class="shot-cap"><b>Project Home</b> — a live recap regenerated from the project's own memory, beside the Brain memory graph.</figcaption>
-			</figure>
+			<a class="banner" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.0.0"><b>Neonmem Server 1.0.0</b> is available. Release notes →</a>
+			<p class="eyebrow">Neonmem</p>
+			<h1>Project memory for coding agents</h1>
+			<p class="lead">Neonmem keeps a project's decisions, standing rules, dead ends and plans as a typed memory graph, and answers an agent's question from it before the agent acts.</p>
+			<div class="actions">
+				<a class="btn primary" href="/server/#get-started">Get started</a>
+				<a class="btn secondary" href="#products">Products</a>
+			</div>
 		</div>
 	</section>
 
-	<section id="cartridge">
+	<section id="products" class="alt">
 		<div class="wrap">
-			<p class="eyebrow">The Neonmem cartridge</p>
-			<h2>A single-file, multi-layer memory store with built-in vector storage.</h2>
-			<p class="dim measure">A cartridge holds a project's experience as a typed graph. It is little-endian, page-aligned, and begins with a 64-byte header; the sections below carry the memory itself.</p>
+			<h2>Three ways to run it</h2>
+			<p class="section-intro">All three read and write the same <code>.neonmem</code> memory file, so a memory moves between them as a file.</p>
+			<div class="grid three">
+				<a class="card" href="/server/">
+					<p class="tag">Self-hosted server</p>
+					<h3>Neonmem Server</h3>
+					<p>One server for a team: many brains, roles per brain, agent tokens, and an MCP endpoint for any agent. Managed from a browser console, a command line and an HTTP API.</p>
+					<span class="more">Neonmem Server →</span>
+				</a>
+				<a class="card" href="/workspace/">
+					<p class="tag">Desktop IDE</p>
+					<h3>Neonmem Workspace</h3>
+					<p>An editor with language models built in and a memory slot for a project's cartridge. Generation, recall and planning run on the local machine.</p>
+					<span class="more">Neonmem Workspace →</span>
+				</a>
+				<a class="card" href="/sdk/">
+					<p class="tag">Package</p>
+					<h3>Neonmem SDK</h3>
+					<p>A single memory file served to one agent, with a command line to build it: import documents, record decisions, ask questions.</p>
+					<span class="more">Neonmem SDK →</span>
+				</a>
+			</div>
+		</div>
+	</section>
 
-			<div class="cols" style="margin-top:28px">
-				<div class="card">
-					<h3>Nodes</h3>
-					<p>Fixed-size records. Each holds a type — observation, question, hypothesis, conclusion, resolution, rule, dead-end, plan, procedure — with a confidence and relevance score, timestamps, an edge count, and an index into the vector store.</p>
-				</div>
-				<div class="card">
-					<h3>Edges</h3>
-					<p>Typed, directed relationships between nodes: led-to, blocked-by, supports, contradicts, part-of. A node stores its first edges inline, with an overflow table for high-degree nodes.</p>
-				</div>
-				<div class="card">
-					<h3>Vectors</h3>
-					<p>One embedding per node, int8-quantized with a per-vector scale (v = q·scale). The vectors are L2-normalized, so cosine similarity is a dot product. Recall is exact, over the vectors in the cartridge.</p>
-				</div>
-				<div class="card">
-					<h3>Integrity</h3>
-					<p>Node text is stored in an LZ4-compressed string table; a footer carries a per-section CRC32 and a content hash. The vectors are part of the file, so the cartridge is the whole store.</p>
-				</div>
+	<section id="memory">
+		<div class="wrap">
+			<p class="eyebrow">The memory model</p>
+			<h2>A typed graph of what the project has learned</h2>
+			<p class="section-intro">Each memory records one piece of the project's experience and has a type. The type decides how it is used when a question comes in.</p>
+			<div class="grid four">
+				<div class="card tile"><h3>Rule</h3><p>A constraint that applies on every turn. Offered with every answer it bears on.</p></div>
+				<div class="card tile"><h3>Decision</h3><p>A choice the project made, linked to the question it settled and the reason given.</p></div>
+				<div class="card tile"><h3>Dead end</h3><p>An approach that was tried and failed, kept with its cause so it is recognised before it is repeated.</p></div>
+				<div class="card tile"><h3>Plan</h3><p>A forward commitment, kept until it is completed or replaced.</p></div>
 			</div>
 
-			<div class="spec" style="margin-top:22px">
-<span class="k">magic</span>   ARIN &nbsp;·&nbsp; <span class="k">header</span> 64B &nbsp;·&nbsp; <span class="k">sections</span> nodes / edges / vectors / strings &nbsp;·&nbsp; <span class="k">footer</span> CRC32 + content-hash
+			<div class="split" style="margin-top:48px">
+				<div>
+					<h3>The cartridge</h3>
+					<p class="muted">A <code>.neonmem</code> cartridge is one file: fixed-size node records, typed edges (led-to, supports, contradicts, blocked-by, part-of), one int8-quantised 384-dimensional vector per node, an LZ4-compressed string table, and a footer with per-section CRC32 checksums. Text is embedded with IBM Granite Embedding 30M; the same model is used at write and at read time.</p>
+					<h3 style="margin-top:22px">Recall</h3>
+					<p class="muted">A question is ranked against the memories by meaning (centred cosine) and by words (BM25), fused by reciprocal rank, with one place each for the best match of either. A question about a time window ("two weeks ago", "since last month") is ranked among that window's memories.</p>
+				</div>
+				<div>
+					<h3>PRISM</h3>
+					<p class="muted">PRISM reads the graph around the answer with a Hopfield/Ising energy model. The neighbourhood of the best matches becomes a network of units: supporting edges couple them, contradicting and blocking edges repel, and each memory's type sets a field bias. The units relax by</p>
+					<div class="formula">a ← σ( β ( J·a + h ) )</div>
+					<p class="muted">to a low-energy state, read out as the memories that answer, the dead ends to avoid, and the rules that apply.</p>
+				</div>
 			</div>
+		</div>
+	</section>
 
-			<h3 style="margin:44px 0 14px; font-size:18px">Layers</h3>
-			<ul class="tiers">
-				<li><span class="t">reflex</span><span class="d">Rules and invariants that always apply.</span></li>
-				<li><span class="t">short-term</span><span class="d">The decisions and observations of the current effort.</span></li>
-				<li><span class="t">long-term</span><span class="d">Knowledge retained across sessions.</span></li>
+	<section id="releases" class="alt">
+		<div class="wrap">
+			<h2>Releases</h2>
+			<ul class="releases">
+				<li><time datetime="2026-11-27">2026-11-27</time><span><b>Neonmem Server 1.0.0</b> — the first release of the server.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.0.0">Release notes</a></li>
+				<li><time datetime="2026-10-25">2026-10-25</time><span><b>Neonmem SDK 0.1.0</b> — the memory file served over MCP, with its command line.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/sdk-v0.1.0">Release notes</a></li>
+				<li><time datetime="2026-09-07">2026-09-07</time><span><b>Neonmem Workspace 1.2.9</b> — a cartridge's own search model is used for its search.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/v1.2.9">Release notes</a></li>
 			</ul>
-
-			<h2 style="margin:64px 0 18px">PRISM — reasoning through the graph</h2>
-			<p class="measure dim">Recall answers what is stored; PRISM reasons over how the stored items relate. It is based on Hopfield/Ising energy-based associative memory. For a query, anchor nodes are found by cosine similarity and their neighborhood is expanded into a subgraph. The subgraph is treated as a network of units: its edges define a coupling matrix J — supporting edges attract, contradicting and blocking edges repel — and node types define a field bias h. The unit states relax by</p>
-			<div class="formula">a &nbsp;&larr;&nbsp; &sigma;( &beta; ( J&middot;a + h ) )</div>
-			<p class="measure dim">until they settle into a low-energy configuration. That configuration is read out as attractors — the answer — repelled regions — dead-ends to avoid — and active constraints — the rules that apply.</p>
-
-			<div class="cols" style="margin-top:28px">
-				<div class="card">
-					<h3>Embeddings</h3>
-					<p>Text is embedded with the IBM Granite-30M model. A string is tokenized, passed through one forward pass, and the last hidden state at the CLS position is L2-normalized to a 384-dimensional unit vector. The same model runs at write and read time.</p>
-				</div>
-				<div class="card">
-					<h3>Capture</h3>
-					<p>What a turn of work adds is scored by an energy-like salience — <span style="font-family:var(--mono);color:var(--ink)">σ(β·L)·L</span> — combining novelty, node-type weight, and the relief of resolving an open thread. Items above a write threshold are kept; a plan is a forward-looking commitment and is kept even when it relates to existing memory.</p>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section id="capabilities">
-		<div class="wrap">
-			<p class="eyebrow">What the agent does</p>
-			<h2>Generation, retrieval, analysis and planning, on local models.</h2>
-			<p class="dim measure">All four run against the models shipped inside the editor, on the machine in front of you.</p>
-
-			<div class="cols" style="margin-top:28px">
-				<div class="card">
-					<h3>Code generation</h3>
-					<p>A turn writes files into the project. Whole-file writes carry the current contents; adding a method to an existing class generates the method alone and inserts it. Markup, configuration and data formats are written the same way as source.</p>
-				</div>
-				<div class="card">
-					<h3>Retrieval-augmented grounding</h3>
-					<p>Each turn embeds the request and recalls from the project's cartridge before the model runs. What is retrieved is reduced to a contract — declarations, annotations and query-scored lines under a token budget — rather than whole files, so the request itself stays the larger part of the context.</p>
-				</div>
-				<div class="card">
-					<h3>Analysis</h3>
-					<p>A question about existing code is answered from the code; a question about the project's own history is answered from its memory alone. Recorded dead-ends are surfaced as warnings when a question touches one.</p>
-				</div>
-				<div class="card">
-					<h3>Planning</h3>
-					<p>Forward-looking commitments are recorded as plans and kept even when they restate known facts, since a plan about a project naturally resembles it. Standing rules are held in the reflex layer and applied every turn.</p>
-				</div>
-			</div>
-
-			<h3 style="margin:52px 0 14px; font-size:18px">What the agent checks before it finishes</h3>
-			<p class="dim measure">Reading generated code establishes less than running it. A file can import cleanly, satisfy every pattern a reviewer would look for, and still not work: a function called with arguments its own declaration cannot accept raises at the first call, and a traversal that enqueues an item it never marks as seen never terminates at all. Both were observed and are checked for.</p>
-			<ul class="tiers" style="margin-top:18px">
-				<li><span class="t">runs it</span><span class="d">After a turn, the work is executed where it declares an entry point. A failure — including a program that does not terminate — is returned to the model, and a repair is kept only if the program then runs.</span></li>
-				<li><span class="t">arity</span><span class="d">A call whose arguments its own declaration cannot accept, in the same file.</span></li>
-				<li><span class="t">dependencies</span><span class="d">An import the project's declared Maven or Gradle dependencies cannot provide.</span></li>
-				<li><span class="t">delivery</span><span class="d">A task naming several files that produced only some of them.</span></li>
-			</ul>
-		</div>
-	</section>
-
-	<section id="journey">
-		<div class="wrap">
-			<p class="eyebrow">A session</p>
-			<h2>Designing a small game, then asking the project what it decided.</h2>
-			<p class="dim measure" style="margin-bottom:8px">What follows is one continuous session on a fresh install, from first launch to the end of the day. The prompts are typed as written; the replies are the replies that came back. Every prompt and reply here is from that session, and the memory it describes is the one it produced.</p>
-
-			<div class="arc">
-				<div class="act-row">
-					<div class="act-body">
-						<p class="act-h">First launch</p>
-						<ul class="trace">
-							<li><span class="type">Install</span><p class="what">The editor opens before any model is on disk. A notification offers them; declining leaves everything except the offline agent working, and the offer returns next launch.</p></li>
-							<li><span class="type recall">Accept</span><p class="what">Roughly five and a half gigabytes are fetched into the install directory, resuming where an interrupted transfer left off. On the machine this was written on it took a little under five minutes.</p></li>
-						</ul>
-					</div>
-				</div>
-
-				<div class="act-row rev">
-					<div class="act-body">
-						<p class="act-h">Framing the project</p>
-						<ul class="trace">
-							<li><span class="type">You type</span><p class="what">We're building a small terminal game in Python called The Labyrinth — single file, no dependencies. The player walks through connected rooms looking for the exit.</p></li>
-							<li><span class="type">You type</span><p class="what">Open question: should rooms be plain dictionaries or proper classes?</p></li>
-							<li><span class="type recall">Recorded</span><p class="what">The project frame and the open question are written into the project's memory as they are said, typed as what they are — an open question stays open until something settles it.</p></li>
-						</ul>
-					</div>
-				</div>
-
-				<div class="act-row">
-					<div class="act-body">
-						<p class="act-h">A decision, and the reason for it</p>
-						<ul class="trace">
-							<li><span class="type">You type</span><p class="what">Let's debate the map itself: a hand-crafted fixed maze versus a procedurally generated one.</p></li>
-							<li><span class="type">You type</span><p class="what">Decision: go with a hand-crafted maze for v1 — it's testable and we can tune the feel. Procedural can come later.</p></li>
-							<li><span class="type recall">Recorded</span><p class="what">The decision is linked to the question it answers, so the reasoning travels with it rather than being stored as a bare verdict.</p></li>
-						</ul>
-					</div>
-				</div>
-
-				<div class="act-row rev">
-					<div class="act-body">
-						<p class="act-h">A failure, and the rule that came out of it</p>
-						<ul class="trace">
-							<li><span class="type">You type</span><p class="what">Heads up: I earlier tried keeping the player position and room state in module-level globals and it caused nasty state bugs across functions. That approach is a dead end.</p></li>
-							<li><span class="type">You type</span><p class="what">So let's make it a rule: always keep the whole game state in one dict passed around explicitly — never module globals.</p></li>
-							<li><span class="type recall">What changed</span><p class="what">The code written after this point threads the state through explicitly. Where a move had taken a direction and reached for whatever was in scope, it now takes the game state as an argument and reads the rooms out of it. The rule applied on every later turn from memory alone.</p></li>
-						</ul>
-					</div>
-				</div>
-
-				<div class="act-row">
-					<div class="act-body">
-						<p class="act-h">Later, asking the project about itself</p>
-						<ul class="trace">
-							<li><span class="type">You ask</span><p class="what">Why did we go with a hand-crafted maze again?</p></li>
-							<li><span class="type recall">It answers</span><p class="what">The decision to go with a hand-crafted maze was based on the observation that the hand-crafted fixed maze was testable and we could tune the feel.</p></li>
-							<li><span class="type">You ask</span><p class="what">Remind me — is it okay to keep game state in globals?</p></li>
-							<li><span class="type recall">It answers</span><p class="what">No, it is not okay to keep game state in globals — and it quotes the reason that was recorded, that module-level globals for the player position and room state caused state bugs across functions.</p></li>
-							<li><span class="type">You ask</span><p class="what">What did we decide today?</p></li>
-							<li><span class="type recall">It answers</span><p class="what">We decided to go with a hand-crafted maze for v1 — it's testable and we can tune the feel.</p></li>
-							<li><span class="type">You ask</span><p class="what">What's our rule about dependencies?</p></li>
-							<li><span class="type recall">It answers</span><p class="what">The rule about dependencies is that this project should always have zero dependencies.</p></li>
-						</ul>
-					</div>
-					<figure class="act-figure">
-						<div class="shot"><img src="https://cdn.jsdelivr.net/gh/neonmem-lab/neonmem-app@main/assets/workspace/session-recall.png" width="1440" height="900" loading="lazy" alt="The agent panel answering &quot;What's our rule about dependencies?&quot; with the rule the session recorded earlier."></div>
-						<figcaption class="shot-cap"><b>The last question of the session.</b> The answer comes from the project's memory; the model runs locally, offline.</figcaption>
-					</figure>
-				</div>
-			</div>
-
-			<p class="dim measure" style="margin-top:34px">All four answers come from the project's memory, because the session put them there. A question about the project's own record is routed to the memory and answered from it alone. The recorded dead-end is the one that matters most — it comes back as a refusal with its reason attached, which is the difference between a memory and a log.</p>
-
-		</div>
-	</section>
-
-	<section id="download">
-		<div class="wrap">
-			<p class="eyebrow">Download</p>
-			<h2>Neonmem Workspace for Windows.</h2>
-			<p class="dim measure">Two ways to run it, both carrying the editor, the memory engine, and the embedding model. The installer sets it up on your PC; the portable build unzips and runs from its own folder, so keep it on a drive and take it with you.</p>
-			<div class="dl">
-				<a class="btn" href="https://github.com/neonmem-lab/neonmem-app/releases/download/v1.2.9/neonmem-workspace-1.2.9-Setup.exe">Download for Windows</a>
-				<a class="btn ghost" href="https://github.com/neonmem-lab/neonmem-app/releases/download/v1.2.9/neonmem-workspace-1.2.9-portable-win32-x64.zip">Portable</a>
-				<a class="btn ghost" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/v1.2.9">Release notes</a>
-			</div>
-			<div class="soon"><span>Linux — coming</span></div>
-		</div>
-	</section>
-	<section id="sdk">
-		<div class="wrap">
-			<p class="eyebrow">Neonmem SDK</p>
-			<h2>The memory subsystem, as a package.</h2>
-			<p class="lead">A <b>.neonmem</b> file is the memory an agent talks to. <b>@neonmem/core</b> serves that file over MCP to any client that speaks it, and carries a command line for building one.</p>
-			<p class="dim measure">The file holds a project’s memories, the typed links between them, their int8 vectors, and every passage imported into it. Embedding, search, ranking, decay and consolidation happen inside; the API above answers questions — what the project recorded, whether it already ruled this out, and the grounding for a task fitted to a token budget. One file carries all of it, so copying the file copies the memory.</p>
-
-			<h3 style="margin:44px 0 14px; font-size:18px">How to use it</h3>
-			<ul class="tiers">
-				<li><span class="t">save</span><span class="d">Download the archive from the releases page — 61 MB, Windows x64.</span></li>
-				<li><span class="t">unzip</span><span class="d">Unzip it anywhere. The runtime is inside, so there is nothing to install, nothing added to PATH, and nothing left behind when the folder is deleted.</span></li>
-				<li><span class="t">connect</span><span class="d">Run <b>neonmem mcp-config</b> and the folder emits its own client configuration, paths already resolved. The argument is a project directory, whose memory lives in its <b>.neonmem</b> folder, or a cartridge file named directly.</span></li>
-				<li><span class="t">build one</span><span class="d">Or create a memory yourself and fill it: read in documents and code, record decisions and the reasons for them, then ask it questions.</span></li>
-			</ul>
-
-			<div class="spec" style="margin-top:22px">
-<span class="k">unzip</span>   neonmem-sdk-0.1.0-win32-x64.zip   &nbsp;·&nbsp;   nothing installed, nothing on PATH
-
-<span class="k">mcp</span>   neonmem mcp-config &lt;project&gt;   &nbsp;·&nbsp;   emits the client config, paths resolved
-
-<span class="k">cli</span>   neonmem init . --name "the ops runbook"
-      neonmem import ./docs --topics tenancy,authentication
-      neonmem decided "staging deploys go through the gateway" --because "rate limits are enforced there"
-      neonmem ask "which tenant does staging use?"
-			</div>
-
-			<p class="dim measure" style="margin-top:22px">On connect the agent is told the order to consult the memory in, and which part is the project’s own record rather than a passage quoted from a document it imported. A cartridge can declare what it is and introduce itself by that, and an agent can load one by path or URL while it runs. The embedding model is fetched once per machine on first use.</p>
-			<p class="dim measure">Every command takes <b>--json</b> for output meant to be parsed, and reports progress separately from results, so piping stays safe. The same engine runs inside Neonmem Workspace.</p>
-
-			<div class="dl">
-				<a class="btn" href="https://github.com/neonmem-lab/neonmem-app/releases/download/sdk-v0.1.0/neonmem-sdk-0.1.0-win32-x64.zip">Download SDK</a>
-				<a class="btn ghost" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/sdk-v0.1.0">Release notes</a>
-			</div>
-			<div class="soon"><span>PolyForm Noncommercial 1.0.0</span><span>windows x64</span><span>runtime included</span></div>
+			<p style="margin-top:18px"><a href="https://github.com/neonmem-lab/neonmem-app/releases">All releases →</a></p>
 		</div>
 	</section>
 </main>
 
 <footer>
 	<div class="wrap">
-		<span>Neonmem Workspace — a memory-based agentic IDE built on the Neonmem memory format.</span>
-		<span><a href="https://github.com/neonmem-lab/neonmem-app/releases">Releases</a> · neonmem.com</span>
+		<div class="cols">
+			<div>
+				<a class="brand" href="/"><img class="mark" src="/assets/logo.svg" alt="" width="22" height="22"> Neonmem</a>
+				<p style="margin-top:12px">Project memory for coding agents.</p>
+			</div>
+			<div><h4>Products</h4><ul><li><a href="/server/">Server</a></li><li><a href="/workspace/">Workspace</a></li><li><a href="/sdk/">SDK</a></li></ul></div>
+			<div><h4>Server docs</h4><ul><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/OPERATIONS.md">Operations guide</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/CLI.md">CLI reference</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/LONGMEMEVAL.md">Retrieval results</a></li></ul></div>
+			<div><h4>Releases</h4><ul><li><a href="https://github.com/neonmem-lab/neonmem-app/releases">All releases</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/LICENSE">Licence</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/COMMERCIAL.md">Commercial use</a></li></ul></div>
+		</div>
+		<div class="legal"><span>© 2026 Neonmem. PolyForm Noncommercial License 1.0.0; commercial use under a separate licence.</span><span>neonmem.com</span></div>
 	</div>
 </footer>
 </body>

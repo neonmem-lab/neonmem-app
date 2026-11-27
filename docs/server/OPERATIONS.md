@@ -1,0 +1,199 @@
+# Operating a Neonmem server
+
+How to run, secure, back up and recover a Neonmem server. Everything here is configured in
+`application.properties` — the packaged one, overridden by `config/application.properties` in the working
+directory, by environment variables (`NEONMEM_DATA_DIR` for `neonmem.data-dir`) and by `-D` system properties.
+
+## Running it
+
+The server ships the way an application server does: a zip to unpack, with start scripts, a `config` folder and
+the application. No installer, and no executable of this project's.
+
+```
+neonmem-server-<version>/
+  bin/neonmem.bat, bin/neonmem.sh     start it
+  bin/add-user.bat, bin/add-user.sh   create an account, or set a password (docs/CLI.md, section 10)
+  bin/neonmem-cli.bat, .sh            the command line (docs/CLI.md)
+  bin/client/neonmem-cli.jar          the same command line, for other machines (Java 17+)
+  config/application.properties       your settings, each one described there
+  app/                                the application
+  runtime/                            a Java runtime, in the platform zip only
+  docs/OPERATIONS.md                  this guide
+  docs/CLI.md                         the command line
+  data/                               made on first start: brains, accounts, certificate, backups
+```
+
+```
+bin\neonmem.bat          (Windows)
+bin/neonmem.sh           (Linux, macOS)
+```
+
+The scripts run from the server's folder wherever they are started from, so a relative `data` or `config` path
+means the one beside `bin`. They use `runtime/` when it is there, otherwise `JAVA_HOME`, otherwise `java` on the
+PATH, always with `--add-modules jdk.incubator.vector`: without it vector arithmetic runs scalar, about five
+times slower, and the server says so at startup and in `/api/ready` (`vectorMath`). Extra JVM options go in
+`JAVA_OPTS`.
+
+Two zips are built:
+
+| Zip | Needs |
+|---|---|
+| `neonmem-server-<version>.zip` | Java 25 or later, from `JAVA_HOME` or the PATH; any OS |
+| `neonmem-server-<version>-windows-x64.zip` | nothing: it carries a 99 MB runtime made by `jlink` |
+
+Checked on 2026-11-26 from a fresh unzip of each: the platform zip with no Java on the PATH ran its own runtime
+(one `java` process, signed by the JDK vendor); the portable zip ran the `JAVA_HOME` JDK, through `neonmem.bat` and
+through `neonmem.sh`; both reported SIMD vector maths, loaded the embedder and wrote `data` beside `bin`.
+
+| Port | What |
+|---|---|
+| 7700 | HTTP: the console, the REST and management APIs, MCP, the native vector wire |
+| 7443 | the same over HTTPS, TLS 1.3 and 1.2 |
+
+`GET /api/health` answers when the process is up; `GET /api/ready` when it can serve (brains open, embedder
+state, vector maths). Neither needs a session.
+
+**The server makes no network connection of its own.** Checked on 2026-11-26: after startup, the server process
+held its two listening sockets and nothing else. The embedding model is read from disk; nothing is fetched, and
+nothing is reported anywhere. (An earlier desktop build was quarantined by endpoint protection for exactly this:
+an unsigned binary that spawned itself and called out at startup. The server does neither.)
+
+## Git import
+
+Off by default. `neonmem.git.allowed-hosts=github.com,gitlab.com` lets writers import a public repository from those
+hosts: https only, no credentials in the URL, no non-standard port, a shallow clone without history, at most
+`neonmem.git.max-mb` (200) MB. It is the only outbound connection the server can make, and only while hosts are listed.
+A private repository is cloned on a workstation and uploaded as a folder.
+
+Behind TLS interception (a proxy or antivirus that re-signs certificates), the JVM must trust the interceptor's
+root: on Windows, start with `-Djavax.net.ssl.trustStoreType=Windows-ROOT` in `JAVA_OPTS`.
+
+## What is in the data directory
+
+| Path | What | In a server backup |
+|---|---|---|
+| `<brain>.neonmem` | the brain's cartridge | yes |
+| `<brain>.neonmem.log` | writes since the last compaction | yes |
+| `<brain>.neonmem.lock` | the writer lock while the brain is open | no |
+| `process/<brain>.json` | settings, proposals, plasticity trace, the brain's vector space | yes |
+| `dynasties.json` | the dynasties | yes |
+| `identity.enc` | accounts, roles and token hashes, sealed with the master key | yes |
+| `master.key` | the master key, unless it comes from `NEONMEM_MASTER_KEY` or `neonmem.master-key-file` | **never** |
+| `audit.log` | who did what, as JSON lines | yes |
+| `events/<brain>/<day>.jsonl` | the report layer's event log, kept 90 days | no |
+| `uploads/`, `.incoming/` | files uploaded through the console | no |
+| `tls/` | the generated certificate and key | no |
+| `backups/` | backups, unless `neonmem.backup.dir` points elsewhere | — |
+| `local-auth/key` | the CLI's local authentication key, new at every start, readable by the server's user only | no |
+
+## TLS
+
+On first start, with no certificate configured, the server makes a self-signed EC P-256 certificate for
+`localhost`, this machine's name and the loopback addresses, valid 825 days, and keeps it in `<data>/tls`, the
+private key readable only by the server's user. The log line names the file and its SHA-256 fingerprint, which
+is what a client should check when it is told to trust the certificate.
+
+To use your own certificate:
+
+```properties
+neonmem.tls.cert=/etc/neonmem/server.crt
+neonmem.tls.key=/etc/neonmem/server.key
+```
+
+Both PEM. Once every client uses HTTPS, turn plain HTTP off:
+
+```properties
+quarkus.http.insecure-requests=disabled
+```
+
+`neonmem.tls.enabled=false` serves plain HTTP only. If a certificate cannot be made or read, the server says so
+and starts on plain HTTP rather than not at all.
+
+## Accounts and the master key
+
+**The first admin.** A new server has no account and generates no password: nothing secret is written that a person
+did not type. On the server's machine, as the user that runs it, `bin/add-user.sh` (`add-user.bat`) asks for a name
+and password and writes the account; a running server sees it at its next request, without a restart. The same
+command with an existing name sets that user's password, which is how a lost admin password is reset. The CLI on the
+server's machine signs in as `$local`, a server admin, by proving it can read `data/local-auth/key`, and can create
+accounts with `add-user` at its prompt. For automation, `neonmem.admin.initial-password` creates `admin` on first start;
+it is hashed, never written out. Details and every option: [CLI.md](CLI.md), sections 1, 3 and 10.
+
+Passwords are stored as PBKDF2-HMAC-SHA512 hashes, 210,000 iterations; agent tokens as SHA-256 hashes.
+
+The accounts file is sealed with AES-256-GCM under the master key. Lose the key and the accounts cannot be opened
+— the brains can, but nobody can sign in. So:
+
+- In production, give the key from outside the data directory: `NEONMEM_MASTER_KEY` (base64, 32 bytes) or
+  `neonmem.master-key-file`.
+- Back the key up separately from the backups. A backup never contains it: a backup that carries the key that
+  opens it protects nothing.
+
+## Backup and restore
+
+A backup is taken while the server runs. For each brain the cartridge and its log are copied together under the
+brain's write lock, so the pair is consistent; nothing is compacted, so taking a backup changes nothing. Every
+file is recorded in `manifest.json` with its SHA-256.
+
+| | |
+|---|---|
+| Daily server backup | `neonmem.backup.at=04:00` (blank turns it off): every brain, the accounts, the dynasties, the audit log |
+| Kept | `neonmem.backup.keep=7` server backups, and 7 per brain |
+| Where | `neonmem.backup.dir`, default `<data>/backups`. **Point it at another disk.** |
+
+By hand, from the CLI or `/manage`:
+
+```
+[neonmem@localhost:7700 /] :backup                                              # the whole server (server admin)
+[neonmem@localhost:7700 /] /brain=payments:backup                               # one brain (its admin)
+[neonmem@localhost:7700 /] ls backup                                            # list (server admin)
+[neonmem@localhost:7700 /] /brain=payments:restore(backup=<id>)                 # put it back (its admin)
+[neonmem@localhost:7700 /] /backup=<id>:restore(brain=payments,as=payments-old) # restore beside it (server admin)
+```
+
+From a scheduler: `bin/neonmem-cli.sh --command=":backup"`.
+
+A restore checks every file against its SHA-256 and parses the cartridge before touching anything, and refuses a
+damaged backup with the brain unchanged. Restoring over a brain first backs that brain up as it stands, so a
+restore can be undone with the backup it reports as `safetyBackup`. A restore runs without a stop; a request
+reading that brain at the moment it is swapped may fail once.
+
+**Losing the whole server.** Install the server, put the master key back where it was configured, copy the
+contents of a server backup's directory into an empty data directory (`brains/*` to the top level,
+`process/`, `identity.enc`, `dynasties.json`, `audit.log` as they are), and start it.
+
+## Rate limits
+
+| Setting | Default | Per |
+|---|---|---|
+| `neonmem.rate.per-minute` | 600 | signed-in person or agent token, across HTTP, MCP and the vector wire |
+| `neonmem.rate.login-per-minute` | 10 | source address, for sign-in attempts |
+
+Over the limit, HTTP answers 429 with `Retry-After` in seconds and the vector wire `RESOURCE_EXHAUSTED`. Limits are
+token buckets held in memory, so a restart refills them. Behind a proxy every sign-in comes from the proxy's
+address; limit sign-ins at the proxy as well. `0` turns a limit off.
+
+## Audit
+
+`audit.log` records sign-ins, refusals, token issue and revocation, role changes, every write to a brain made
+through the API, MCP or the vector wire, every management change with its address, merges, promotions and restores. One JSON object
+per line, so it can be shipped to a log system as it is written.
+
+## Packaging
+
+`mvn -pl neonmem-server -am -Pdist package -DskipTests` builds both zips into `neonmem-server/target/dist`. The
+runtime is made by `jlink` on the build machine, so the platform zip is for that machine's platform; a Linux or
+macOS zip with a runtime is built on Linux or macOS. It holds only the modules the server uses, with the
+vector-API flag built in.
+
+**No native launcher.** `jpackage` makes one, and it was tried: on Windows its launcher is unsigned and starts
+itself again as a child process — measured, with and without `--win-console` — and antivirus flagged it as
+`IDP.Generic` within minutes of it being built, the same pattern endpoint protection quarantined an earlier
+Neonmem build for. The scripts start the runtime's own `java`, which carries the JDK vendor's signature (Eclipse
+Foundation, for the Temurin JDK used here) and is one process. What is unsigned is this project's jars; signing
+them needs a code-signing certificate, which this project does not have yet, and is then done with `jarsigner`.
+
+## Upgrading
+
+Stop the server (it compacts nothing and loses nothing on a clean stop: the log is the journal), replace the
+application, start it. The cartridge format is the contract between versions. Take a server backup first.

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neonmem Workspace — an IDE with built-in models and project memory</title>
+<meta name="description" content="Neonmem Workspace is an IDE with language models built in. A memory slot loads a Neonmem cartridge holding the project's accumulated experience, consulted on every turn.">
+<link rel="canonical" href="https://neonmem.com/workspace/">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site-1.css">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://neonmem.com/workspace/">
+<meta property="og:title" content="Neonmem Workspace">
+<meta property="og:description" content="An IDE with language models built in and a memory slot for a project's Neonmem cartridge.">
+<meta property="og:site_name" content="Neonmem">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Neonmem Workspace",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows",
+  "softwareVersion": "1.2.9",
+  "url": "https://neonmem.com/workspace/",
+  "downloadUrl": "https://github.com/neonmem-lab/neonmem-app/releases/download/v1.2.9/neonmem-workspace-1.2.9-Setup.exe",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="/"><img class="mark" src="/assets/logo.svg" alt="" width="22" height="22"> Neonmem</a>
+		<nav aria-label="Products">
+			<a href="/server/">Server</a>
+			<a href="/workspace/" aria-current="page">Workspace</a>
+			<a href="/sdk/">SDK</a>
+			<a href="/#releases">Releases</a>
+		</nav>
+		<div class="right">
+			<a class="btn primary small" href="#download">Download</a>
+		</div>
+	</div>
+</header>
+
+<main>
+	<section class="hero product">
+		<div class="wrap">
+			<a class="banner" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/v1.2.9"><b>Version 1.2.9</b> released September 7, 2026. Release notes →</a>
+			<p class="eyebrow">Neonmem Workspace</p>
+			<h1>An IDE with built-in models and project memory</h1>
+			<p class="lead">Generation runs on models shipped inside the editor. A memory slot loads a Neonmem cartridge, which gives the agent the project's accumulated experience on every turn.</p>
+			<div class="actions">
+				<a class="btn primary" href="#download">Download</a>
+				<a class="btn secondary" href="#session">A session</a>
+			</div>
+			<figure style="margin-top:44px">
+				<div class="shot"><img src="https://cdn.jsdelivr.net/gh/neonmem-lab/neonmem-app@main/assets/workspace/home.png" width="1440" height="900" alt="Neonmem Workspace: the Brain memory visualiser on the left, the project's memory Home in the centre showing the Labyrinth project's decisions and active plans, and the agent panel on the right."></div>
+				<figcaption>Project Home: a recap regenerated from the project's own memory, beside the Brain memory graph.</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section id="capabilities">
+		<div class="wrap">
+			<h2>What the agent does</h2>
+			<p class="section-intro">All four run against the models shipped inside the editor, on the machine in front of you. Memory takes two forms: a cartridge consulted per turn, and a binary slot that holds the same material compiled into model state and restored at load.</p>
+			<div class="grid two">
+				<div class="card tile"><h3>Code generation</h3><p>A turn writes files into the project. Whole-file writes carry the current contents; adding a method to an existing class generates the method alone and inserts it.</p></div>
+				<div class="card tile"><h3>Retrieval-augmented grounding</h3><p>Each turn recalls from the project's cartridge before the model runs. What is retrieved is reduced to a contract of declarations and query-scored lines under a token budget, so the request stays the larger part of the context.</p></div>
+				<div class="card tile"><h3>Analysis</h3><p>A question about existing code is answered from the code; a question about the project's history is answered from its memory. Recorded dead ends come back as warnings when a question touches one.</p></div>
+				<div class="card tile"><h3>Planning</h3><p>Forward-looking commitments are recorded as plans. Standing rules are held in the reflex layer and applied on every turn.</p></div>
+			</div>
+
+			<h3 style="margin:48px 0 12px">What the agent checks before it finishes</h3>
+			<p class="muted measure">A file can import cleanly and still fail: a function called with arguments its own declaration cannot accept raises at the first call, and a traversal that enqueues an item it never marks as seen does not terminate. Both were observed and are checked for.</p>
+			<dl class="rows" style="margin-top:14px">
+				<dt>runs it</dt><dd>The work is executed where it declares an entry point. A failure, including a program that does not terminate, goes back to the model, and a repair is kept only if the program then runs.</dd>
+				<dt>arity</dt><dd>A call whose arguments its own declaration cannot accept, in the same file.</dd>
+				<dt>dependencies</dt><dd>An import the project's declared Maven or Gradle dependencies cannot provide.</dd>
+				<dt>delivery</dt><dd>A task naming several files that produced only some of them.</dd>
+			</dl>
+		</div>
+	</section>
+
+	<section id="session" class="alt">
+		<div class="wrap">
+			<h2>A session: designing a small game, then asking the project what it decided</h2>
+			<p class="section-intro">One continuous session on a fresh install. The prompts are typed as written and the replies are the replies that came back.</p>
+			<div class="split">
+				<div>
+					<h3>Framing, a decision and a rule</h3>
+					<ul class="trace">
+						<li><span class="who">You type</span><p>We're building a small terminal game in Python called The Labyrinth — single file, no dependencies. The player walks through connected rooms looking for the exit.</p></li>
+						<li><span class="who">You type</span><p>Open question: should rooms be plain dictionaries or proper classes?</p></li>
+						<li><span class="who">You type</span><p>Decision: go with a hand-crafted maze for v1 — it's testable and we can tune the feel. Procedural can come later.</p></li>
+						<li class="ok"><span class="who">Recorded</span><p>The decision is linked to the question it answers, so the reasoning travels with it rather than being stored as a bare verdict.</p></li>
+						<li><span class="who">You type</span><p>Heads up: I earlier tried keeping the player position and room state in module-level globals and it caused nasty state bugs across functions. That approach is a dead end.</p></li>
+						<li><span class="who">You type</span><p>So let's make it a rule: always keep the whole game state in one dict passed around explicitly — never module globals.</p></li>
+						<li class="ok"><span class="who">What changed</span><p>The code written after this point threads the state through explicitly. The rule applied on every later turn from memory alone.</p></li>
+					</ul>
+					<h3 style="margin-top:28px">Later, asking the project about itself</h3>
+					<ul class="trace">
+						<li><span class="who">You ask</span><p>Why did we go with a hand-crafted maze again?</p></li>
+						<li class="ok"><span class="who">It answers</span><p>The decision to go with a hand-crafted maze was based on the observation that the hand-crafted fixed maze was testable and we could tune the feel.</p></li>
+						<li><span class="who">You ask</span><p>Remind me — is it okay to keep game state in globals?</p></li>
+						<li class="ok"><span class="who">It answers</span><p>No, it is not okay to keep game state in globals — and it quotes the reason that was recorded, that module-level globals for the player position and room state caused state bugs across functions.</p></li>
+					</ul>
+				</div>
+				<figure>
+					<div class="shot"><img src="https://cdn.jsdelivr.net/gh/neonmem-lab/neonmem-app@main/assets/workspace/session-recall.png" width="1440" height="900" loading="lazy" alt="The agent panel answering &quot;What's our rule about dependencies?&quot; with the rule the session recorded earlier."></div>
+					<figcaption>The last question of the session, answered from the project's memory by a model running locally.</figcaption>
+				</figure>
+			</div>
+		</div>
+	</section>
+
+	<section id="download">
+		<div class="wrap">
+			<h2>Download Neonmem Workspace 1.2.9</h2>
+			<p class="section-intro">Windows x64. The installer sets it up on your PC; the portable build unzips and runs from its own folder. Both carry the editor, the memory engine and the embedding model. The language models, about 5.5 GB, are offered on first launch.</p>
+			<div class="actions">
+				<a class="btn primary" href="https://github.com/neonmem-lab/neonmem-app/releases/download/v1.2.9/neonmem-workspace-1.2.9-Setup.exe">Download installer</a>
+				<a class="btn secondary" href="https://github.com/neonmem-lab/neonmem-app/releases/download/v1.2.9/neonmem-workspace-1.2.9-portable-win32-x64.zip">Download portable</a>
+				<a class="btn secondary" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/v1.2.9">Release notes</a>
+			</div>
+			<p class="muted" style="margin-top:18px">The installer is unsigned, so SmartScreen asks for confirmation on first run. Linux is in preparation.</p>
+		</div>
+	</section>
+</main>
+
+<footer>
+	<div class="wrap">
+		<div class="cols">
+			<div>
+				<a class="brand" href="/"><img class="mark" src="/assets/logo.svg" alt="" width="22" height="22"> Neonmem</a>
+				<p style="margin-top:12px">Project memory for coding agents.</p>
+			</div>
+			<div><h4>Products</h4><ul><li><a href="/server/">Server</a></li><li><a href="/workspace/">Workspace</a></li><li><a href="/sdk/">SDK</a></li></ul></div>
+			<div><h4>Server docs</h4><ul><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/OPERATIONS.md">Operations guide</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/CLI.md">CLI reference</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/LONGMEMEVAL.md">Retrieval results</a></li></ul></div>
+			<div><h4>Releases</h4><ul><li><a href="https://github.com/neonmem-lab/neonmem-app/releases">All releases</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/LICENSE">Licence</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/COMMERCIAL.md">Commercial use</a></li></ul></div>
+		</div>
+		<div class="legal"><span>© 2026 Neonmem. PolyForm Noncommercial License 1.0.0; commercial use under a separate licence.</span><span>neonmem.com</span></div>
+	</div>
+</footer>
+</body>
+</html>
