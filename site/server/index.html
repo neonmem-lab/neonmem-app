@@ -79,9 +79,12 @@ cd neonmem-server-1.0.0</pre>
 				</li>
 				<li>
 					<div>
-						<h3>Add the embedding model</h3>
-						<p class="muted">The server embeds text with IBM Granite Embedding 30M English. Download <code>model.onnx</code>, <code>tokenizer.json</code>, <code>tokenizer_config.json</code>, <code>config.json</code> and <code>special_tokens_map.json</code> from <a href="https://huggingface.co/ibm-granite/granite-embedding-30m-english/tree/main">huggingface.co/ibm-granite/granite-embedding-30m-english</a> into one folder, then name it in <code>config/application.properties</code>:</p>
-						<pre><span class="k">neonmem.model-dir</span>=/opt/models/granite-embedding-30m-english</pre>
+						<h3>Install the embedder</h3>
+						<p class="muted">The embedder is a separate package: IBM Granite Embedding 30M English, 47 MB, Apache-2.0. <code>model-install</code> downloads it from the Neonmem releases, checks its SHA-256 and unpacks it into <code>embedders/</code>. Without an embedder, the server ranks memories by their words and does not import documents. To use an embedding service such as Voyage AI instead, set <code>neonmem.embedding.provider=http</code>.</p>
+						<pre><span class="c"># Windows</span>
+bin\model-install.bat
+<span class="c"># Linux, macOS</span>
+bin/model-install.sh</pre>
 					</div>
 				</li>
 				<li>
@@ -231,9 +234,9 @@ Uploaded 14 files; importing...
 			<h3 style="margin:44px 0 12px">Requirements</h3>
 			<dl class="rows">
 				<dt>system</dt><dd>Windows x64 with the runtime zip; Windows, Linux or macOS with Java 25 or later for the portable zip</dd>
-				<dt>memory</dt><dd>about 400 MB with the embedding model loaded and a brain of 760 memories open; brains are opened on demand</dd>
+				<dt>memory</dt><dd>about 400 MB with the embedder loaded and a brain of 760 memories open; brains are opened on demand</dd>
 				<dt>ports</dt><dd>7700 (HTTP) and 7443 (HTTPS), set in <code>config/application.properties</code></dd>
-				<dt>model</dt><dd>IBM Granite Embedding 30M English, 121 MB, downloaded once</dd>
+				<dt>embedder</dt><dd>optional: IBM Granite Embedding 30M English, a 47 MB package installed by <code>bin/model-install</code>, or an embedding service over HTTPS</dd>
 			</dl>
 			<p style="margin-top:24px"><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/OPERATIONS.md">Operations guide →</a> &nbsp; <a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/CLI.md">CLI reference →</a></p>
 		</div>

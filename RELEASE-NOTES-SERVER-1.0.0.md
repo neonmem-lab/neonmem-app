@@ -12,18 +12,50 @@ HTTP API under `/api` keep backward compatibility for every 1.x release.
 
 ## Highlights
 
-- **Many brains, one server.** Users, per-brain roles (reader, writer, admin, owner), agent tokens, an audit log.
-- **One MCP tool for any agent.** `ask` returns the standing rules, dead ends, record and documents that bear on a
-  question, with score floors instead of a fixed top-k; `remember` records a decision, rule, dead end, plan or
-  observation.
-- **Dynasties.** Brains in a tree: a project's agent is answered from the project and then its ancestors, and a newer
-  rule in the nearer brain overrides an older one on the same subject.
-- **A process layer.** Decay, plasticity, consolidation, promotion, revision and dreaming, on a schedule, with every
-  change that needs a decision put to an admin as a proposal.
-- **Operated like an application server.** A zip with start scripts and an optional bundled runtime, a management
-  model shared by the console, the CLI and the HTTP API, backup and restore while running, TLS, rate limits.
-- **Retrieval measured on LongMemEval_S.** Session recall@5 0.976 against 0.945 for plain cosine and 0.943 for BM25,
-  same embedder (419 questions, retrieval only; [details and limits](docs/server/LONGMEMEVAL.md)).
+### Dynasties
+
+Brains form a tree: an organisation's brain, a team's under it, a project's under that. An agent working on the
+project asks its own brain and is answered from the project first and then from each ancestor, every entry labelled
+with the brain it came from. When the nearer brain holds a newer rule on the same subject as an older one further up,
+the nearer rule is given and the older one is marked as overridden. The console's header switches between dynasties
+and draws the chosen one as a tree; `/manage` and the CLI address the same tree.
+
+### One MCP tool for any agent
+
+Agents call one tool, `neonmem`. `action: ask` returns what bears on a question in four groups: standing rules, dead
+ends (approaches already tried and why they failed), the record of decisions and resolutions, and passages from
+imported documents. Each entry is given only when it clears a score floor, so a question with nothing relevant gets
+nothing rather than the five nearest memories. `action: remember` records a decision, rule, dead end, plan or
+observation. Claude Code and Claude Desktop connect through `NeonmemBridge.java`, a stdio bridge the server serves.
+
+### A process layer
+
+A brain changes between sessions with use. Decay lowers what is not recalled, plasticity strengthens memories
+recalled together, consolidation merges near-duplicates, promotion turns an imported passage that keeps answering
+questions into a memory, revision retires out-of-date memories and dead ends, and a nightly dreaming pass replays
+answered questions. Each runs on a schedule with a dry run; every change that needs a decision is put to an admin
+as a proposal.
+
+### Embedders, separately installed
+
+The distribution contains no model. `neonmem.embedding.provider` selects how text becomes vectors: `none` ranks
+memories by their words (BM25), `local` runs an embedder from the `embedders/` folder in the server's process, and
+`http` calls an embedding service in the request shape Voyage AI and OpenAI share. The default, `auto`, uses the
+installed embedder when there is one. `bin/model-install` installs IBM Granite Embedding 30M English (47 MB,
+Apache-2.0), checked against its SHA-256, and a running server picks it up within a minute.
+
+### Operated like an application server
+
+A zip with start scripts and an optional bundled Java runtime. One management model, addressed the same way from the
+browser console, `/manage`, the HTTP API and `bin/neonmem-cli`, an interactive prompt modelled on the JBoss CLI that
+signs in through local authentication on the server's machine. `bin/add-user` creates accounts; there is no default
+password. Backup and restore while running, TLS 1.3 and 1.2, rate limits, an audit log.
+
+### Measured retrieval
+
+On LongMemEval_S (419 questions, retrieval only), the evidence session ranks in the first five for 97.6% of
+questions, against 94.5% for plain cosine and 94.3% for BM25 with the same embedder. On LongMemEval_M, about 500
+sessions per question, the results are mixed; [details and limits](docs/server/LONGMEMEVAL.md).
 
 ## Upgrading
 
@@ -39,10 +71,10 @@ place of learn, dead end and rule.
 A new server has no account. Create the first admin on the server's machine with `bin/add-user` (section 1 of
 [CLI.md](docs/server/CLI.md)).
 
-The embedding model is downloaded separately, once: the files of IBM Granite Embedding 30M English (`model.onnx`,
-`tokenizer.json`, `tokenizer_config.json`, `config.json`, `special_tokens_map.json`) from
-https://huggingface.co/ibm-granite/granite-embedding-30m-english into one folder, named by `neonmem.model-dir` in
-`config/application.properties`.
+The embedder is a separate package. The server starts without one and ranks memories by their words; install the
+default (IBM Granite Embedding 30M English, 47 MB, Apache-2.0) with `bin/model-install`, or point
+`neonmem.embedding.provider=http` at an embedding service such as Voyage AI. Importing documents needs an
+embedder. See "Embedders" in [OPERATIONS.md](docs/server/OPERATIONS.md).
 
 ## Added
 
@@ -77,6 +109,21 @@ https://huggingface.co/ibm-granite/granite-embedding-30m-english into one folder
   (`process=retrieval`).
 - `retrieval`: answer floors: an entry is given only when it clears a centred and a raw score floor, or names a rare
   word of the question.
+
+### Embedders
+
+- `embedding`: `neonmem.embedding.provider` = `auto` (default), `none`, `local` or `http`.
+- `embedding`: `none` mode: `recall` and `ask` rank by BM25 over the memories' words and say so in their note;
+  importing documents is refused with what to install.
+- `embedding`: `local` embedders in `embedders/<name>`, each with `embedder.json` (pooling, dimension, query and
+  document prefixes); `neonmem.embedding.model` selects one, `neonmem.model-dir` names a folder elsewhere.
+- `embedding`: `http` provider for Voyage AI, OpenAI, Azure OpenAI and compatible services: `input_type`, Bearer or
+  custom-header keys read from an environment variable, query and document prefixes, https except for loopback.
+- `model-install`: `bin/model-install` installs an embedder from the Neonmem releases, a mirror (`--url`, with
+  `--sha256`) or a file (`--file`), checked against its SHA-256 before unpacking.
+- `embedding`: a missing embedder is looked for again every minute; a brain written by another embedder is read by
+  its words, and writes to it are refused.
+- `api`: `/api/ready` reports `embedder` as `loaded`, `none` or `unavailable`, and the provider in `embedding`.
 
 ### Brains and documents
 

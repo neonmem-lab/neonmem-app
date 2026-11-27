@@ -54,9 +54,68 @@ through `neonmem.sh`; both reported SIMD vector maths, loaded the embedder and w
 state, vector maths). Neither needs a session.
 
 **The server makes no network connection of its own.** Checked on 2026-11-26: after startup, the server process
-held its two listening sockets and nothing else. The embedding model is read from disk; nothing is fetched, and
-nothing is reported anywhere. (An earlier desktop build was quarantined by endpoint protection for exactly this:
-an unsigned binary that spawned itself and called out at startup. The server does neither.)
+held its two listening sockets and nothing else. A local embedder is read from disk; nothing is fetched, and
+nothing is reported anywhere. The one outbound connection the server can make is to an embedding service, and
+only when `neonmem.embedding.provider=http` names one. (An earlier desktop build was quarantined by endpoint
+protection for exactly this: an unsigned binary that spawned itself and called out at startup. The server does
+neither.)
+
+## Embedders
+
+An embedder turns text into vectors, so that a question finds a memory phrased in other words. The server
+distribution does not contain one: models are packaged, licensed and installed separately, and the server
+runs without one.
+
+| `neonmem.embedding.provider` | What the server does |
+|---|---|
+| `auto` (default) | uses `embedders/<neonmem.embedding.model>` when it is there, and otherwise runs as `none` |
+| `none` | ranks memories by their words (BM25); importing documents is refused |
+| `local` | loads `embedders/<neonmem.embedding.model>`, or the folder `neonmem.model-dir` names; fails if absent |
+| `http` | calls the embedding service at `neonmem.embedding.http.url` |
+
+`GET /api/ready` reports `embedder` as `loaded`, `none` (a mode) or `unavailable` (a provider is set and cannot
+be loaded or reached, with `embedderReason`). A missing embedder is looked for again every minute, so one
+installed while the server runs is picked up without a restart.
+
+**Without an embedder**, `recall` and `ask` rank by the words a question shares with the memories, and an
+answer says it was matched by words. On LongMemEval_S, the word ranking alone found the evidence session in the
+first five for 94.3% of questions, against 97.6% with the default embedder. A memory phrased entirely in other
+words than the question is not found. Documents are not imported: every imported passage is stored with its
+vector.
+
+**Installing the default embedder** (IBM Granite Embedding 30M English, 384 dimensions, Apache-2.0, 47 MB):
+
+```
+bin/model-install                                       # from the Neonmem releases
+bin/model-install --file granite-embedding-30m-english.zip   # copied in, for a machine with no network
+bin/model-install --url <mirror>/granite-embedding-30m-english.zip --sha256 <hex>
+```
+
+The package is checked against its SHA-256 before anything is unpacked (the catalog in the command pins it;
+`--url` requires `--sha256`), and unpacks to `embedders/granite-embedding-30m-english`. Each embedder folder
+holds the ONNX model, `tokenizer.json`, the model's `LICENSE`, and `embedder.json`, which says how the server
+uses it (`pooling`, `dimension`, `queryPrefix`, `documentPrefix`). Inference uses at most
+`neonmem.embedding.threads` CPU threads, half the cores by default.
+
+**An embedding service** in the request shape Voyage AI and OpenAI share (`{"input": [...], "model": ...}`,
+answered with `data[].embedding`):
+
+```
+neonmem.embedding.provider=http
+neonmem.embedding.http.url=https://api.voyageai.com/v1/embeddings
+neonmem.embedding.http.model=voyage-4
+neonmem.embedding.http.input-type=true        # Voyage: sends input_type query or document
+# the key is read from the environment variable named here (default NEONMEM_EMBEDDING_API_KEY)
+neonmem.embedding.http.api-key-env=NEONMEM_EMBEDDING_API_KEY
+```
+
+Azure OpenAI takes its key in another header (`neonmem.embedding.http.auth-header=api-key`); a model that takes
+its instruction in the text has `query-prefix` and `document-prefix`. Plain `http://` is accepted only for a
+service on the same machine. The text of every memory and question is sent to that service.
+
+**Changing embedder.** A brain records which model wrote its vectors and refuses vectors from another model or
+of another dimension, so switching embedder does not mix two vector spaces in one brain. A brain written with
+the old embedder is read by its words; re-embedding a brain is planned after 1.0.
 
 ## Git import
 
