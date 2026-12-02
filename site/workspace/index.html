@@ -57,8 +57,8 @@
 				<a class="btn secondary" href="#session">A session</a>
 			</div>
 			<figure style="margin-top:44px">
-				<div class="shot"><img src="https://cdn.jsdelivr.net/gh/neonmem-lab/neonmem-app@main/assets/workspace/home.png" width="1440" height="900" alt="Neonmem Workspace: the Brain memory visualiser on the left, the project's memory Home in the centre showing the Labyrinth project's decisions and active plans, and the agent panel on the right."></div>
-				<figcaption>Project Home: a recap regenerated from the project's own memory, beside the Brain memory graph.</figcaption>
+				<div class="shot"><img src="https://cdn.jsdelivr.net/gh/neonmem-lab/neonmem-app@main/assets/workspace/v15-home.png" width="1440" height="900" alt="Neonmem Workspace 1.5: the Labyrinth project, labyrinth.py open beside a conversation tab whose answer lists the memories it used, and on the right the project Home, the Sessions list and the Review pane."></div>
+				<figcaption>The code and the conversation side by side. On the right: the project Home, the project's sessions, and the files the agent changed.</figcaption>
 			</figure>
 		</div>
 	</section>
@@ -110,14 +110,31 @@
 					</ul>
 				</div>
 				<figure>
-					<div class="shot"><img src="https://cdn.jsdelivr.net/gh/neonmem-lab/neonmem-app@main/assets/workspace/session-recall.png" width="1440" height="900" loading="lazy" alt="The agent panel answering &quot;What's our rule about dependencies?&quot; with the rule the session recorded earlier."></div>
-					<figcaption>The last question of the session, answered from the project's memory by a model running locally.</figcaption>
+					<div class="shot"><img src="https://cdn.jsdelivr.net/gh/neonmem-lab/neonmem-app@main/assets/workspace/v15-recall.png" width="1440" height="900" loading="lazy" alt="A second session asking whether game state may live in globals; the answer quotes the recorded rule, and Memory used lists the dead end and the rule it was grounded on."></div>
+					<figcaption>A new session in the same project, answered from the project's memory by a model running locally. Memory used lists the records the answer came from.</figcaption>
 				</figure>
 			</div>
 		</div>
 	</section>
 
-	<section id="download">
+	<section id="review">
+		<div class="wrap">
+			<h2>Reviewing what the agent wrote, and planning before it writes</h2>
+			<p class="section-intro">Every file the agent creates, changes, deletes or renames is listed in the Review pane with a diff against the original, to keep or undo one by one. An answer can be opened as a plan: an unsaved document to edit, then approved from the status bar. Nothing is written to disk while you plan.</p>
+			<div class="grid two">
+				<figure>
+					<div class="shot"><img src="https://cdn.jsdelivr.net/gh/neonmem-lab/neonmem-app@main/assets/workspace/v15-review.png" width="1440" height="900" loading="lazy" alt="The diff of labyrinth.py, a file the agent created, with the Review pane listing it beside Keep and Undo."></div>
+					<figcaption>A file the agent created, shown as a diff and listed in Review.</figcaption>
+				</figure>
+				<figure>
+					<div class="shot"><img src="https://cdn.jsdelivr.net/gh/neonmem-lab/neonmem-app@main/assets/workspace/v15-plan.png" width="1440" height="900" loading="lazy" alt="An answer about adding a wandering monster opened as an unsaved Plan document, with Approve Plan in the status bar."></div>
+					<figcaption>An answer opened as a plan; Approve Plan sends it back as the go-ahead.</figcaption>
+				</figure>
+			</div>
+		</div>
+	</section>
+
+	<section id="download" class="alt">
 		<div class="wrap">
 			<h2>Download Neonmem Workspace 1.5.0</h2>
 			<p class="section-intro">Windows x64. The installer sets it up on your PC; the portable build unzips and runs from its own folder. Both carry the editor, the memory engine and the embedding model. The language models, about 5.5 GB, are offered on first launch.</p>
