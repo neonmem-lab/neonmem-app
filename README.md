@@ -1,5 +1,7 @@
 # Neonmem Server
 
+Project memory for AI coding agents, on your own server.
+
 Neonmem Server is a self-hosted server that keeps each project's decisions, standing rules, dead ends and plans as a
 typed memory graph. Agents ask it over MCP before they act and record what they settle. With Claude Code, a brain's
 rules and lessons come into the session at the moment they apply. This repository hosts the published releases; the
@@ -11,7 +13,7 @@ website is [neonmem.com](https://neonmem.com).
 
 | Product | What it is | Latest | Download |
 |---|---|---|---|
-| [Neonmem Server](https://neonmem.com/server/) | The memory server for a team: many brains in dynasties, roles per brain, agent tokens, an MCP endpoint for any agent, Claude Code hooks, a browser console and a command line | 1.3.0, December 8, 2026 | [Windows x64 with Java runtime](https://github.com/neonmem-lab/neonmem-app/releases/download/server-v1.3.0/neonmem-server-1.3.0-windows-x64.zip) · [portable, Java 25 or later](https://github.com/neonmem-lab/neonmem-app/releases/download/server-v1.3.0/neonmem-server-1.3.0.zip) |
+| [Neonmem Server](https://neonmem.com/server/) | The memory server for a team: many brains in dynasties, roles per brain, agent tokens, an MCP endpoint for any agent, Claude Code hooks, a browser console and a command line | 1.3.1, December 8, 2026 | [Windows x64 with Java runtime](https://github.com/neonmem-lab/neonmem-app/releases/download/server-v1.3.1/neonmem-server-1.3.1-windows-x64.zip) · [portable, Java 25 or later](https://github.com/neonmem-lab/neonmem-app/releases/download/server-v1.3.1/neonmem-server-1.3.1.zip) |
 | [Neonmem Workspace](https://neonmem.com/workspace/) | A desktop IDE whose agent runs on Neonmem Server; it ships a server and starts it when none is running | 1.6.0, December 7, 2026 | [Windows installer](https://github.com/neonmem-lab/neonmem-app/releases/download/v1.6.0/neonmem-workspace-1.6.0-Setup.exe) · [Windows portable](https://github.com/neonmem-lab/neonmem-app/releases/download/v1.6.0/neonmem-workspace-1.6.0-portable-win32-x64.zip) |
 | [Neonmem SDK](https://neonmem.com/sdk/) | A memory file served to one agent over MCP, with a command line for building it | 0.1.0, October 25, 2026 | [Windows x64](https://github.com/neonmem-lab/neonmem-app/releases/download/sdk-v0.1.0/neonmem-sdk-0.1.0-win32-x64.zip) |
 

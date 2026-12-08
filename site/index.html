@@ -3,30 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neonmem Server — shared project memory for coding agents</title>
-<meta name="description" content="Neonmem Server keeps each project's rules, decisions, dead ends and plans as a typed memory graph. Agents ask it before they act and record what they settle; with Claude Code, its rules come back at the moment they apply. Self-hosted.">
+<title>Neonmem Server — project memory for AI coding agents</title>
+<meta name="description" content="Neonmem Server keeps a team's rules, decisions and dead ends as a typed memory graph on your own machine. Agents ask it before they act; with Claude Code, hooks apply the rules at the tool call.">
 <link rel="canonical" href="https://neonmem.com/">
 <meta name="theme-color" content="#2563eb">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site-2.css">
+<link rel="stylesheet" href="/assets/site-3.css">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://neonmem.com/">
-<meta property="og:title" content="Neonmem Server — shared project memory for coding agents">
-<meta property="og:description" content="A self-hosted server that keeps a team's project memory: rules, decisions, dead ends and plans, answered to agents over MCP and brought back by Claude Code hooks.">
+<meta property="og:title" content="Neonmem Server — project memory for AI coding agents">
+<meta property="og:description" content="A self-hosted server that keeps a team's project memory: rules, decisions, dead ends and plans, answered to agents over MCP and applied by Claude Code hooks.">
+<meta property="og:image" content="https://neonmem.com/assets/server/v13-console.png">
 <meta property="og:site_name" content="Neonmem">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
 <header class="top">
 	<div class="wrap">
 		<a class="brand" href="/"><img class="mark" src="/assets/logo.svg" alt="" width="22" height="22"> Neonmem</a>
-		<nav aria-label="Products">
+		<nav aria-label="Site">
 			<a href="/server/">Server</a>
+			<a href="#how">How it works</a>
 			<a href="#claude-code">Claude Code</a>
-			<a href="/workspace/">Workspace</a>
-			<a href="/sdk/">SDK</a>
-			<a href="#releases">Releases</a>
+			<a href="#clients">Clients</a>
+			<a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/OPERATIONS.md">Docs</a>
+			<a href="https://github.com/neonmem-lab/neonmem-app/blob/main/COMMERCIAL.md">Licensing</a>
 		</nav>
 		<div class="right">
 			<a class="btn primary small" href="/server/#download">Download</a>
@@ -35,61 +37,115 @@
 </header>
 
 <main>
-	<section class="hero">
+	<section class="hero center">
 		<div class="wrap">
-			<a class="banner" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.3.0"><b>Neonmem Server 1.3.0</b>: Claude Code hooks over a brain, retract and retype. Release notes →</a>
-			<p class="eyebrow">Neonmem Server</p>
-			<h1>Shared project memory for a team's coding agents</h1>
-			<p class="lead">One self-hosted server keeps each project's rules, decisions, dead ends and plans as a typed memory graph. Agents ask it before they act and record what they settle. With Claude Code, a brain's rules come back at the moment they apply.</p>
+			<a class="banner" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.3.1"><b>Neonmem Server 1.3.1</b>: Claude Code hooks over a brain, new in 1.3. Release notes →</a>
+			<h1>Project memory for AI coding agents, on your own server</h1>
+			<p class="lead">Neonmem Server keeps a team's rules, decisions and dead ends as a typed memory graph. Agents ask it before they act, record what they settle, and Claude Code hooks apply the rules at the tool call.</p>
 			<div class="actions">
-				<a class="btn primary" href="/server/#download">Download the server</a>
-				<a class="btn secondary" href="/server/#get-started">Get started</a>
+				<a class="btn primary" href="/server/#download">Download Neonmem Server</a>
+				<a class="btn secondary" href="/server/#get-started">Read the quickstart</a>
 			</div>
-			<figure style="margin-top:44px">
+			<div class="facts">
+				<div><b>0.976</b><span>session recall@5 on LongMemEval_S, 419 questions</span></div>
+				<div><b>One zip</b><span>Windows with its own Java runtime; Linux and macOS on Java 25</span></div>
+				<div><b>MCP</b><span>Claude Code, Claude Desktop, Cursor and VS Code connect from the console</span></div>
+				<div><b>47 MB</b><span>Apache-2.0 embedder that runs on the CPU</span></div>
+			</div>
+			<figure style="margin-top:44px; text-align:left">
 				<div class="shot"><img src="/assets/server/v13-console.png" width="1360" height="900" alt="The Neonmem Server console switched to the dynasty shopfront-org: four brains in the table, and below them the dynasty drawn as a tree with payments, checkout and search under the shopfront brain."></div>
 				<figcaption>The console, switched to one dynasty: three project brains under the team brain whose rules they inherit.</figcaption>
 			</figure>
 		</div>
 	</section>
 
-	<section id="console" class="alt">
+	<section id="how" class="alt">
+		<div class="wrap">
+			<p class="eyebrow">How it works</p>
+			<h2>Ask, act, remember</h2>
+			<p class="section-intro">Each project has a brain on the server. An agent reads it before it works and writes to it when something is settled, so the next session starts where the last one ended.</p>
+			<div class="how">
+				<div class="card"><p class="num">01 ASK</p><h3>The agent asks before it acts</h3><p>One MCP tool, <code>neonmem</code>. An answer lists the standing rules first, then the dead ends, then the project's record in ranking order.</p></div>
+				<div class="card"><p class="num">02 ACT</p><h3>Rules apply at the moment they matter</h3><p>A rule recorded with conditions is shown, or the call is stopped, when a command, file path or error matches it.</p></div>
+				<div class="card"><p class="num">03 REMEMBER</p><h3>What was settled is kept</h3><p>Decisions, failed approaches and their causes are recorded as typed memories. A rule that turns out wrong is retracted with its reason.</p></div>
+			</div>
+		</div>
+	</section>
+
+	<section id="features">
+		<div class="wrap">
+			<p class="eyebrow">The server</p>
+			<h2>One server for every project's memory</h2>
+			<p class="section-intro">Every function is available from the browser console, the command line and the HTTP API, which share one management model.</p>
+			<div class="grid three features">
+				<a class="card" href="#memory"><h3>Typed memory graph</h3><p>Rules, decisions, dead ends, plans and observations, joined by typed edges.</p><span class="more">The memory model →</span></a>
+				<a class="card" href="#memory"><h3>Dynasties</h3><p>A project brain inherits its team's rules, and a newer rule in the nearer brain overrides an older one.</p><span class="more">Brains and dynasties →</span></a>
+				<a class="card" href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/LONGMEMEVAL.md"><h3>Hybrid recall</h3><p>Meaning and words ranked together, measured on LongMemEval against BM25 and cosine alone.</p><span class="more">Retrieval results →</span></a>
+				<a class="card" href="#claude-code"><h3>Claude Code hooks</h3><p>Rules and lessons come into the session at start, after a compaction, before a tool call and after a failure.</p><span class="more">Claude Code →</span></a>
+				<a class="card" href="#tour"><h3>Reports</h3><p>What each brain is asked, how often it answered, and the questions it could not answer.</p><span class="more">See the console →</span></a>
+				<a class="card" href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/OPERATIONS.md"><h3>Operations</h3><p>Roles per brain, agent tokens, backups while running, TLS, rate limits and an audit log of every change.</p><span class="more">Operations guide →</span></a>
+			</div>
+		</div>
+	</section>
+
+	<section id="tour" class="alt">
 		<div class="wrap">
 			<p class="eyebrow">The console</p>
-			<h2>Brains, activity and memories in the browser</h2>
-			<p class="section-intro">Every function is available from the console, the command line and the HTTP API, which share one management model. These screens are from a server with four example brains.</p>
-			<div class="gallery">
-				<figure>
-					<div class="shot"><img src="/assets/server/v13-console-activity.png" width="1360" height="900" loading="lazy" alt="Brains at a glance: a chart of the questions each brain answered over the last seven days."></div>
-					<figcaption><b>Brains at a glance.</b> What each brain was asked over the last seven days.</figcaption>
-				</figure>
-				<figure>
-					<div class="shot"><img src="/assets/server/v13-brain-map.png" width="1360" height="900" loading="lazy" alt="The brain map of the payments brain: rings for tiers, a sector for each kind of memory, memories as points joined by their edges."></div>
-					<figcaption><b>Brain map.</b> Rings are tiers, sectors are kinds of memory; a question lights up what it recalls.</figcaption>
-				</figure>
-				<figure>
-					<div class="shot"><img src="/assets/server/v13-brain-memories.png" width="1360" height="900" loading="lazy" alt="The memory browser of the payments brain: rules, decisions, dead ends and observations listed with their type and tier."></div>
-					<figcaption><b>Memories.</b> Each one with its type, tier and links.</figcaption>
-				</figure>
-				<figure>
-					<div class="shot"><img src="/assets/server/v13-brain-reports.png" width="1360" height="900" loading="lazy" alt="The reports of the payments brain: questions asked, how they were answered, and the questions it could not answer."></div>
-					<figcaption><b>Reports.</b> What the brain is asked and the questions it could not answer.</figcaption>
-				</figure>
-				<figure>
-					<div class="shot"><img src="/assets/server/v13-brain-graph.png" width="1360" height="900" loading="lazy" alt="The graph view of the payments brain: memories as nodes coloured by type, joined by typed edges."></div>
-					<figcaption><b>Graph.</b> Memories and their typed edges.</figcaption>
-				</figure>
-				<figure>
-					<div class="shot"><img src="/assets/server/v13-brain-3d.png" width="1360" height="900" loading="lazy" alt="The 3D brain view: memories as glowing points inside translucent shells, linked by edges."></div>
-					<figcaption><b>3D brain.</b> Memories pulse as agents recall them.</figcaption>
-				</figure>
-				<figure>
-					<div class="shot"><img src="/assets/server/v13-console-tokens.png" width="1360" height="900" loading="lazy" alt="Agent tokens in the console: a token per brain with its role and expiry."></div>
-					<figcaption><b>Agent tokens.</b> One brain per token, capped by the issuer's role.</figcaption>
-				</figure>
-				<figure>
-					<div class="shot"><img src="/assets/server/v13-management.png" width="1360" height="900" loading="lazy" alt="The management page: the resource tree of brains, processes, dynasties and backups on the left, and a resource's attributes on the right."></div>
-					<figcaption><b>Management.</b> The same addresses and operations the command line uses.</figcaption>
-				</figure>
+			<h2>See what your agents know</h2>
+			<p class="section-intro">These screens are from a server with four example brains.</p>
+			<div class="tour">
+				<input type="radio" name="tour" id="t1" checked aria-label="Activity">
+				<input type="radio" name="tour" id="t2" aria-label="Memories">
+				<input type="radio" name="tour" id="t3" aria-label="Brain map">
+				<input type="radio" name="tour" id="t4" aria-label="Graph">
+				<input type="radio" name="tour" id="t5" aria-label="3D brain">
+				<input type="radio" name="tour" id="t6" aria-label="Reports">
+				<input type="radio" name="tour" id="t7" aria-label="Agent tokens">
+				<input type="radio" name="tour" id="t8" aria-label="Management">
+				<div class="tabs">
+					<label for="t1">Activity</label>
+					<label for="t2">Memories</label>
+					<label for="t3">Brain map</label>
+					<label for="t4">Graph</label>
+					<label for="t5">3D brain</label>
+					<label for="t6">Reports</label>
+					<label for="t7">Agent tokens</label>
+					<label for="t8">Management</label>
+				</div>
+				<div class="panels">
+					<figure class="panel p1">
+						<div class="shot"><img src="/assets/server/v13-console-activity.png" width="1360" height="900" alt="Brains at a glance: a chart of the questions each brain answered over the last seven days."></div>
+						<figcaption><b>Brains at a glance.</b> What each brain was asked over the last seven days.</figcaption>
+					</figure>
+					<figure class="panel p2">
+						<div class="shot"><img src="/assets/server/v13-brain-memories.png" width="1360" height="900" loading="lazy" alt="The memory browser of the payments brain: rules, decisions, dead ends and observations listed with their type and tier."></div>
+						<figcaption><b>Memories.</b> Each one with its type, tier and links.</figcaption>
+					</figure>
+					<figure class="panel p3">
+						<div class="shot"><img src="/assets/server/v13-brain-map.png" width="1360" height="900" loading="lazy" alt="The brain map of the payments brain: rings for tiers, a sector for each kind of memory, memories as points joined by their edges."></div>
+						<figcaption><b>Brain map.</b> Rings are tiers, sectors are kinds of memory; a question lights up what it recalls.</figcaption>
+					</figure>
+					<figure class="panel p4">
+						<div class="shot"><img src="/assets/server/v13-brain-graph.png" width="1360" height="900" loading="lazy" alt="The graph view of the payments brain: memories as nodes coloured by type, joined by typed edges."></div>
+						<figcaption><b>Graph.</b> Memories and their typed edges.</figcaption>
+					</figure>
+					<figure class="panel p5">
+						<div class="shot"><img src="/assets/server/v13-brain-3d.png" width="1360" height="900" loading="lazy" alt="The 3D brain view: memories as glowing points inside translucent shells, linked by edges."></div>
+						<figcaption><b>3D brain.</b> Memories pulse as agents recall them.</figcaption>
+					</figure>
+					<figure class="panel p6">
+						<div class="shot"><img src="/assets/server/v13-brain-reports.png" width="1360" height="900" loading="lazy" alt="The reports of the payments brain: questions asked, how they were answered, and the questions it could not answer."></div>
+						<figcaption><b>Reports.</b> What the brain is asked and the questions it could not answer.</figcaption>
+					</figure>
+					<figure class="panel p7">
+						<div class="shot"><img src="/assets/server/v13-console-tokens.png" width="1360" height="900" loading="lazy" alt="Agent tokens in the console: a token per brain with its role and expiry."></div>
+						<figcaption><b>Agent tokens.</b> One brain per token, capped by the issuer's role.</figcaption>
+					</figure>
+					<figure class="panel p8">
+						<div class="shot"><img src="/assets/server/v13-management.png" width="1360" height="900" loading="lazy" alt="The management page: the resource tree of brains, processes, dynasties and backups on the left, and a resource's attributes on the right."></div>
+						<figcaption><b>Management.</b> The same addresses and operations the command line uses.</figcaption>
+					</figure>
+				</div>
 			</div>
 		</div>
 	</section>
@@ -98,7 +154,7 @@
 		<div class="wrap">
 			<div class="split">
 				<div>
-					<p class="eyebrow">New in 1.3.0</p>
+					<p class="eyebrow">New in 1.3</p>
 					<h2>Claude Code with a brain as its project memory</h2>
 					<p class="muted">The agent gets one MCP tool, <code>neonmem</code>, to ask the brain and to record what it settled. Hooks bring the brain into the session without the agent calling anything:</p>
 					<table class="events">
@@ -108,7 +164,7 @@
 						<tr><td>After a failure</td><td>the recorded dead ends and fixes whose words match the error</td></tr>
 						<tr><td>End of a turn</td><td>a reply that asserts a claim recorded as ruled out is stopped once</td></tr>
 					</table>
-					<p style="margin-top:18px"><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/CLAUDE-CODE.md">Set it up →</a></p>
+					<p style="margin-top:18px"><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/CLAUDE-CODE.md">Set up Claude Code →</a></p>
 				</div>
 				<div>
 					<p class="muted">A rule acts when it is recorded with conditions. This one stops a production <code>kubectl apply</code> every time:</p>
@@ -151,10 +207,26 @@
 		</div>
 	</section>
 
-	<section id="clients">
+	<section id="quickstart">
 		<div class="wrap">
-			<h2>Clients of the server</h2>
-			<p class="section-intro">The server is where the memory lives. These read and write the same <code>.neonmem</code> format, so a brain moves between them as a file.</p>
+			<p class="eyebrow">Quickstart</p>
+			<h2>From the zip to a first answer</h2>
+			<p class="section-intro">The server runs on a laptop or on a shared machine. The full steps, with the first admin account and HTTPS, are in the <a href="/server/#get-started">quickstart</a>.</p>
+			<div class="quick">
+				<div class="card"><h3>1. Unzip and add the embedder</h3><p>The Windows zip carries its own Java runtime.</p><pre>cd neonmem-server-1.3.1
+bin/model-install.sh</pre></div>
+				<div class="card"><h3>2. Start it and add an admin</h3><p>Port 7700 for HTTP, 7443 for HTTPS; brains in <code>data/</code>.</p><pre>bin/neonmem.sh
+bin/add-user.sh</pre></div>
+				<div class="card"><h3>3. Connect an agent</h3><p>Open a brain in the console and choose <b>Connect an agent</b>. It issues a token and writes the agent's configuration.</p><pre>http://localhost:7700</pre></div>
+			</div>
+		</div>
+	</section>
+
+	<section id="clients" class="alt">
+		<div class="wrap">
+			<p class="eyebrow">Clients</p>
+			<h2>Work with the server from an editor or a package</h2>
+			<p class="section-intro">These read and write the same <code>.neonmem</code> format, so a brain moves between them as a file.</p>
 			<div class="grid two clients">
 				<a class="card" href="/workspace/">
 					<p class="tag">Desktop IDE</p>
@@ -172,25 +244,28 @@
 		</div>
 	</section>
 
-	<section id="releases" class="alt">
+	<section id="releases">
 		<div class="wrap">
-			<h2>Releases</h2>
+			<h2>Latest releases</h2>
 			<ul class="releases">
+				<li><time datetime="2026-12-08">2026-12-08</time><span><b>Neonmem Server 1.3.1</b> — a brain's reports no longer count questions asked of its child brains; a <code>cmd:</code> condition no longer matches inside hyphenated names.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.3.1">Release notes</a></li>
 				<li><time datetime="2026-12-08">2026-12-08</time><span><b>Neonmem Server 1.3.0</b> — Claude Code hooks over a brain; rules that act on commands, paths and errors; retract and retype; answers in ranking order with near matches labelled.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.3.0">Release notes</a></li>
 				<li><time datetime="2026-12-07">2026-12-07</time><span><b>Neonmem Workspace 1.6.0</b> — gpt-oss-20b as the local model; opens in the Agents window with project Summary, Memory and files beside the conversation; the model's reasoning shown as it thinks.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/v1.6.0">Release notes</a></li>
 				<li><time datetime="2026-12-07">2026-12-07</time><span><b>Neonmem Server 1.2.0</b> — runs gpt-oss-20b in Java, with no native library; plans and decisions recorded as typed memories; connect a hosted model by its key.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.2.0">Release notes</a></li>
-				<li><time datetime="2026-12-03">2026-12-03</time><span><b>Neonmem Workspace 1.5.3</b> — the Neonmem Server the Workspace starts for itself now stops when the Workspace quits.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/v1.5.3">Release notes</a></li>
-				<li><time datetime="2026-12-03">2026-12-03</time><span><b>Neonmem Workspace 1.5.2</b> — the model download works behind company networks and HTTPS-inspecting security clients; Help &gt; Download Agent Models; uninstall stops the bundled server.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/v1.5.2">Release notes</a></li>
-				<li><time datetime="2026-12-03">2026-12-03</time><span><b>Neonmem Workspace 1.5.1</b> — runs on a machine without the Visual C++ Redistributable: the runtime ships beside the executable.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/v1.5.1">Release notes</a></li>
-				<li><time datetime="2026-12-03">2026-12-03</time><span><b>Neonmem Server 1.1.2</b> — local models run on a machine without the Visual C++ Redistributable.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.1.2">Release notes</a></li>
-				<li><time datetime="2026-12-02">2026-12-02</time><span><b>Neonmem Workspace 1.5.0</b> — the conversation as a tab, sessions by project, a Review pane, plans as documents; the agent deletes, renames and runs commands.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/v1.5.0">Release notes</a></li>
-				<li><time datetime="2026-12-02">2026-12-02</time><span><b>Neonmem Server 1.1.1</b> — memories used per turn, delete and rename for the agent, a discovery fix.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.1.1">Release notes</a></li>
-				<li><time datetime="2026-11-28">2026-11-28</time><span><b>Neonmem Workspace 1.4.0</b> — the agent and the project memory run on Neonmem Server, which the Workspace ships and starts.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/v1.4.0">Release notes</a></li>
-				<li><time datetime="2026-11-28">2026-11-28</time><span><b>Neonmem Server 1.1.0</b> — the coding agent on the server, local models in its process, a model picker.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.1.0">Release notes</a></li>
 				<li><time datetime="2026-11-27">2026-11-27</time><span><b>Neonmem Server 1.0.0</b> — the first release of the server.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.0.0">Release notes</a></li>
-				<li><time datetime="2026-10-25">2026-10-25</time><span><b>Neonmem SDK 0.1.0</b> — the memory file served over MCP, with its command line.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/sdk-v0.1.0">Release notes</a></li>
 			</ul>
 			<p style="margin-top:18px"><a href="https://github.com/neonmem-lab/neonmem-app/releases">All releases →</a></p>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap">
+			<h2>Give your agents the project's memory</h2>
+			<p class="muted">Free for noncommercial use. Commercial use under a separate licence.</p>
+			<div class="actions">
+				<a class="btn primary" href="/server/#download">Download Neonmem Server</a>
+				<a class="btn secondary" href="https://github.com/neonmem-lab/neonmem-app/blob/main/COMMERCIAL.md">Commercial licence</a>
+			</div>
 		</div>
 	</section>
 </main>
@@ -200,11 +275,11 @@
 		<div class="cols">
 			<div>
 				<a class="brand" href="/"><img class="mark" src="/assets/logo.svg" alt="" width="22" height="22"> Neonmem</a>
-				<p style="margin-top:12px">Shared project memory for coding agents.</p>
+				<p style="margin-top:12px">Project memory for AI coding agents.</p>
 			</div>
-			<div><h4>Products</h4><ul><li><a href="/server/">Server</a></li><li><a href="/workspace/">Workspace</a></li><li><a href="/sdk/">SDK</a></li></ul></div>
-			<div><h4>Server docs</h4><ul><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/OPERATIONS.md">Operations guide</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/CLAUDE-CODE.md">Claude Code</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/CLI.md">CLI reference</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/LONGMEMEVAL.md">Retrieval results</a></li></ul></div>
-			<div><h4>Releases</h4><ul><li><a href="https://github.com/neonmem-lab/neonmem-app/releases">All releases</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/LICENSE">Licence</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/COMMERCIAL.md">Commercial use</a></li></ul></div>
+			<div><h4>Product</h4><ul><li><a href="/server/">Neonmem Server</a></li><li><a href="/server/#download">Download</a></li><li><a href="/workspace/">Workspace</a></li><li><a href="/sdk/">SDK</a></li></ul></div>
+			<div><h4>Docs</h4><ul><li><a href="/server/#get-started">Quickstart</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/OPERATIONS.md">Operations guide</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/CLAUDE-CODE.md">Claude Code</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/CLI.md">CLI reference</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/LONGMEMEVAL.md">Retrieval results</a></li></ul></div>
+			<div><h4>Releases and licence</h4><ul><li><a href="https://github.com/neonmem-lab/neonmem-app/releases">All releases</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/LICENSE">Licence</a></li><li><a href="https://github.com/neonmem-lab/neonmem-app/blob/main/COMMERCIAL.md">Commercial use</a></li></ul></div>
 		</div>
 		<div class="legal"><span>© 2026 Neonmem. PolyForm Noncommercial License 1.0.0; commercial use under a separate licence.</span><span>neonmem.com</span></div>
 	</div>
