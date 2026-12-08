@@ -1,9 +1,7 @@
 # Neonmem Server
 
-Project memory for AI coding agents, on your own server.
-
-Neonmem Server is a self-hosted server that keeps each project's decisions, standing rules, dead ends and plans as a
-typed memory graph. Agents ask it over MCP before they act and record what they settle. With Claude Code, a brain's
+Neonmem Server is a memory server for AI coding agents. It keeps each project's decisions, standing rules, dead ends
+and plans as a typed memory graph. Agents ask it over MCP before they act and record what they settle. With Claude Code, a brain's
 rules and lessons come into the session at the moment they apply. This repository hosts the published releases; the
 website is [neonmem.com](https://neonmem.com).
 
