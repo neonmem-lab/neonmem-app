@@ -1,24 +1,25 @@
-# Neonmem
+# Neonmem Server
 
-Neonmem keeps a software project's decisions, standing rules, dead ends and plans as a typed memory graph, and
-answers an agent's question from it before the agent acts. This repository hosts the published releases; the website is
-[neonmem.com](https://neonmem.com).
+Neonmem Server is a self-hosted server that keeps each project's decisions, standing rules, dead ends and plans as a
+typed memory graph. Agents ask it over MCP before they act and record what they settle. With Claude Code, a brain's
+rules and lessons come into the session at the moment they apply. This repository hosts the published releases; the
+website is [neonmem.com](https://neonmem.com).
 
-![Neonmem Workspace with the Brain open](resources/brain.png)
+![The Neonmem Server console with the dynasty shopfront-org: four brains, and the dynasty drawn as a tree](site/assets/server/v13-console.png)
 
 ## Products
 
 | Product | What it is | Latest | Download |
 |---|---|---|---|
-| [Neonmem Server](https://neonmem.com/server/) | A self-hosted memory server for a team: many brains, roles per brain, agent tokens, an MCP endpoint for any agent, a browser console and a command line | 1.2.0, December 7, 2026 | [Windows x64 with Java runtime](https://github.com/neonmem-lab/neonmem-app/releases/download/server-v1.2.0/neonmem-server-1.2.0-windows-x64.zip) · [portable, Java 25 or later](https://github.com/neonmem-lab/neonmem-app/releases/download/server-v1.2.0/neonmem-server-1.2.0.zip) |
-| [Neonmem Workspace](https://neonmem.com/workspace/) | An IDE with language models built in and a memory slot for a project's cartridge | 1.6.0, December 7, 2026 | [Windows installer](https://github.com/neonmem-lab/neonmem-app/releases/download/v1.6.0/neonmem-workspace-1.6.0-Setup.exe) · [Windows portable](https://github.com/neonmem-lab/neonmem-app/releases/download/v1.6.0/neonmem-workspace-1.6.0-portable-win32-x64.zip) |
+| [Neonmem Server](https://neonmem.com/server/) | The memory server for a team: many brains in dynasties, roles per brain, agent tokens, an MCP endpoint for any agent, Claude Code hooks, a browser console and a command line | 1.3.0, December 8, 2026 | [Windows x64 with Java runtime](https://github.com/neonmem-lab/neonmem-app/releases/download/server-v1.3.0/neonmem-server-1.3.0-windows-x64.zip) · [portable, Java 25 or later](https://github.com/neonmem-lab/neonmem-app/releases/download/server-v1.3.0/neonmem-server-1.3.0.zip) |
+| [Neonmem Workspace](https://neonmem.com/workspace/) | A desktop IDE whose agent runs on Neonmem Server; it ships a server and starts it when none is running | 1.6.0, December 7, 2026 | [Windows installer](https://github.com/neonmem-lab/neonmem-app/releases/download/v1.6.0/neonmem-workspace-1.6.0-Setup.exe) · [Windows portable](https://github.com/neonmem-lab/neonmem-app/releases/download/v1.6.0/neonmem-workspace-1.6.0-portable-win32-x64.zip) |
 | [Neonmem SDK](https://neonmem.com/sdk/) | A memory file served to one agent over MCP, with a command line for building it | 0.1.0, October 25, 2026 | [Windows x64](https://github.com/neonmem-lab/neonmem-app/releases/download/sdk-v0.1.0/neonmem-sdk-0.1.0-win32-x64.zip) |
 
 All three read and write the same `.neonmem` cartridge, so a memory moves between them as a file.
 
 For release notes, see the [releases page](https://github.com/neonmem-lab/neonmem-app/releases). Server documentation:
-the [operations guide](docs/server/OPERATIONS.md), the [CLI reference](docs/server/CLI.md) and the
-[retrieval results](docs/server/LONGMEMEVAL.md).
+the [operations guide](docs/server/OPERATIONS.md), [Claude Code with a brain](docs/server/CLAUDE-CODE.md), the
+[CLI reference](docs/server/CLI.md) and the [retrieval results](docs/server/LONGMEMEVAL.md).
 
 ## The Neonmem cartridge
 

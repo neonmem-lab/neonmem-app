@@ -8,10 +8,10 @@
 <link rel="canonical" href="https://neonmem.com/server/">
 <meta name="theme-color" content="#2563eb">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site-1.css">
+<link rel="stylesheet" href="/assets/site-2.css">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://neonmem.com/server/">
-<meta property="og:title" content="Neonmem Server 1.2.0">
+<meta property="og:title" content="Neonmem Server 1.3.0">
 <meta property="og:description" content="Shared project memory for a team's agents: brains, dynasties, roles, an MCP endpoint, a console and a command line.">
 <meta property="og:site_name" content="Neonmem">
 <script type="application/ld+json">
@@ -21,9 +21,9 @@
   "name": "Neonmem Server",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Windows, Linux, macOS",
-  "softwareVersion": "1.2.0",
+  "softwareVersion": "1.3.0",
   "url": "https://neonmem.com/server/",
-  "downloadUrl": "https://github.com/neonmem-lab/neonmem-app/releases/download/server-v1.2.0/neonmem-server-1.2.0-windows-x64.zip"
+  "downloadUrl": "https://github.com/neonmem-lab/neonmem-app/releases/download/server-v1.3.0/neonmem-server-1.3.0-windows-x64.zip"
 }
 </script>
 </head>
@@ -34,6 +34,7 @@
 		<a class="brand" href="/"><img class="mark" src="/assets/logo.svg" alt="" width="22" height="22"> Neonmem</a>
 		<nav aria-label="Products">
 			<a href="/server/" aria-current="page">Server</a>
+			<a href="/#claude-code">Claude Code</a>
 			<a href="/workspace/">Workspace</a>
 			<a href="/sdk/">SDK</a>
 			<a href="/#releases">Releases</a>
@@ -47,18 +48,18 @@
 <main>
 	<section class="hero product">
 		<div class="wrap">
-			<a class="banner" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.2.0"><b>Version 1.2.0</b> released December 7, 2026. Release notes →</a>
+			<a class="banner" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.3.0"><b>Version 1.3.0</b> released December 8, 2026. Release notes →</a>
 			<p class="eyebrow">Neonmem Server</p>
 			<h1>Shared project memory for a team's agents</h1>
 			<p class="lead">One server holds a team's brains. Agents connect over MCP, ask before they act and record what they learn; people manage the same brains from a browser console and a command line.</p>
 			<div class="actions">
 				<a class="btn primary" href="#download">Download</a>
 				<a class="btn secondary" href="#get-started">Get started</a>
-				<a class="btn secondary" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.2.0">Release notes</a>
+				<a class="btn secondary" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.3.0">Release notes</a>
 			</div>
 			<figure style="margin-top:44px">
-				<div class="shot"><img src="/assets/server/console.png" width="1360" height="900" alt="The Neonmem Server console with the dynasty switch set to one dynasty: its two brains in the table, and below them the dynasty drawn as a tree, a project brain under the team brain it inherits from."></div>
-				<figcaption>The console, switched to one dynasty: the project brain sits under the team brain whose rules it inherits.</figcaption>
+				<div class="shot"><img src="/assets/server/v13-console.png" width="1360" height="900" alt="The Neonmem Server console with the dynasty switch set to one dynasty: four brains in the table, and below them the dynasty drawn as a tree, three project brains under the team brain they inherit from."></div>
+				<figcaption>The console, switched to one dynasty: three project brains under the team brain whose rules they inherit.</figcaption>
 			</figure>
 		</div>
 	</section>
@@ -66,15 +67,15 @@
 	<section id="get-started">
 		<div class="wrap">
 			<h2>Get started</h2>
-			<p class="section-intro">From the zip to an agent asking its first question takes five steps.</p>
+			<p class="section-intro">From the zip to an agent asking its first question takes five steps. A sixth turns on the Claude Code hooks.</p>
 			<ol class="steps">
 				<li>
 					<div>
 						<h3>Download and unzip</h3>
 						<p class="muted">The Windows x64 zip carries its own Java runtime. The portable zip runs on any system with Java 25 or later.</p>
-						<pre><span class="c"># Windows: unzip neonmem-server-1.2.0-windows-x64.zip</span>
-<span class="c"># Linux, macOS: unzip neonmem-server-1.2.0.zip</span>
-cd neonmem-server-1.2.0</pre>
+						<pre><span class="c"># Windows: unzip neonmem-server-1.3.0-windows-x64.zip</span>
+<span class="c"># Linux, macOS: unzip neonmem-server-1.3.0.zip</span>
+cd neonmem-server-1.3.0</pre>
 					</div>
 				</li>
 				<li>
@@ -116,7 +117,18 @@ Added user 'admin' (server admin) to data/identity.enc.</pre>
 						<p class="muted">Sign in at <code>http://localhost:7700</code>, open a brain, and choose <b>Connect an agent</b>. The page issues a token for that brain and writes the configuration for Claude Code, Claude Desktop, Cursor and VS Code. The agent then has one tool, <code>neonmem</code>:</p>
 						<pre><span class="k">ask</span>       the standing rules, dead ends, record and documents that bear on a question
 <span class="k">remember</span>  a decision, rule, dead end, plan or observation, recorded in the brain
-<span class="k">status</span>    what the brain holds</pre>
+<span class="k">status</span>    what the brain holds
+<span class="k">retract</span>   take back a memory that turned out wrong, with the reason</pre>
+					</div>
+				</li>
+				<li>
+					<div>
+						<h3>Turn on the Claude Code hooks</h3>
+						<p class="muted">With the hooks, the brain's rules and lessons come into a Claude Code session at the moment they apply: at session start and after a compaction, before a tool call a rule's conditions match, after a failure. The bridge and an example <code>settings.json</code> are in <code>claude-code/</code>; <a href="https://github.com/neonmem-lab/neonmem-app/blob/main/docs/server/CLAUDE-CODE.md">docs/CLAUDE-CODE.md</a> sets them up.</p>
+						<pre><span class="c"># a rule that stops a production kubectl apply every time</span>
+{ "action": "remember", "kind": "rule",
+  "content": "Deploys go through ops deploy with a change ticket.",
+  "when": ["cmd:kubectl apply --context prod"], "level": "block" }</pre>
 					</div>
 				</li>
 			</ol>
@@ -134,9 +146,9 @@ Added user 'admin' (server admin) to data/identity.enc.</pre>
 				<div class="card tile"><h3>Uploads</h3><p>Files and whole folders from the browser or the command line, PDFs page by page, memories as JSON, and public git repositories from hosts an admin allows.</p></div>
 				<div class="card tile"><h3>Process layer</h3><p>Decay, plasticity, consolidation of near-duplicates, promotion of passages that keep answering, revision and a nightly replay. Changes that need a decision become proposals.</p></div>
 				<div class="card tile"><h3>Reports</h3><p>What a brain is asked, which questions it could not answer, who asks, and the health of its memories.</p></div>
+				<div class="card tile"><h3>Claude Code hooks</h3><p>Rules with conditions on commands, paths, written text, errors and reply claims, shown or enforced at the moment they apply; the working set given back after a compaction.</p></div>
 				<div class="card tile"><h3>Brain views</h3><p>A 3D view of the brain, a graph of memories and edges, a memory browser and the imported passages with their sources.</p></div>
 				<div class="card tile"><h3>Operations</h3><p>Backups while running, restore of one brain or the whole server, TLS, per-address rate limits and an audit log of every change.</p></div>
-				<div class="card tile"><h3>Command line</h3><p>A prompt modelled on application-server CLIs: <code>cd</code> and <code>ls</code> over the management model, operations, and every brain command. On the server's machine it signs in through local authentication.</p></div>
 			</div>
 		</div>
 	</section>
@@ -151,13 +163,13 @@ Added user 'admin' (server admin) to data/identity.enc.</pre>
 					<dl class="rows">
 						<dt>standing rules</dt><dd>the rules that bear on the question, with what they override</dd>
 						<dt>dead ends</dt><dd>approaches recorded as tried and failed, with their cause</dd>
-						<dt>record</dt><dd>decisions, conclusions and observations above the score floors</dd>
+						<dt>record</dt><dd>decisions, conclusions and observations above the score floors, in the order of the ranking</dd>
 						<dt>documents</dt><dd>imported passages, quoted and cited, kept apart from the project's own record</dd>
 					</dl>
-					<p class="muted" style="margin-top:16px">When nothing clears the floors, the nearest memory is given and the answer says it is a weak match.</p>
+					<p class="muted" style="margin-top:16px">The two best-ranked memories below the floors are kept and labelled as near matches for the agent to check. When nothing clears the floors, the answer says so.</p>
 				</div>
 				<figure>
-					<div class="shot"><img src="/assets/server/brain-3d.png" width="1360" height="900" loading="lazy" alt="The 3D brain view of a brain in the Neonmem Server console: memories as glowing points inside translucent shells, linked by edges."></div>
+					<div class="shot"><img src="/assets/server/v13-brain-3d.png" width="1360" height="900" loading="lazy" alt="The 3D brain view of a brain in the Neonmem Server console: memories as glowing points inside translucent shells, linked by edges."></div>
 					<figcaption>The 3D brain view. Memories pulse as agents recall them.</figcaption>
 				</figure>
 			</div>
@@ -184,7 +196,7 @@ Uploaded 14 files; importing...
 [neonmem@localhost:7700 /brain=payments] quit</pre>
 			</div>
 			<figure style="margin-top:40px">
-				<div class="shot"><img src="/assets/server/management.png" width="1360" height="900" loading="lazy" alt="The management page: the resource tree of brains, processes, dynasties and backups on the left, and a brain's attributes on the right."></div>
+				<div class="shot"><img src="/assets/server/v13-management.png" width="1360" height="900" loading="lazy" alt="The management page: the resource tree of brains, processes, dynasties and backups on the left, and a brain's attributes on the right."></div>
 				<figcaption>The management model in the browser: the same addresses and operations the command line uses.</figcaption>
 			</figure>
 		</div>
@@ -211,24 +223,24 @@ Uploaded 14 files; importing...
 
 	<section id="download" class="alt">
 		<div class="wrap">
-			<h2>Download Neonmem Server 1.2.0</h2>
-			<p class="section-intro">Released November 28, 2026, under the PolyForm Noncommercial License 1.0.0; commercial use needs a <a href="https://github.com/neonmem-lab/neonmem-app/blob/main/COMMERCIAL.md">commercial licence</a>.</p>
+			<h2>Download Neonmem Server 1.3.0</h2>
+			<p class="section-intro">Released December 8, 2026, under the PolyForm Noncommercial License 1.0.0; commercial use needs a <a href="https://github.com/neonmem-lab/neonmem-app/blob/main/COMMERCIAL.md">commercial licence</a>.</p>
 			<div class="grid two">
 				<div class="card">
 					<p class="tag">Windows x64</p>
 					<h3>With Java runtime</h3>
-					<p>Unzip and run. 122 MB.</p>
-					<pre style="font-size:11.5px">sha256 1ff7407af527fff5d7cf631f64ed837c
-       f056f8c0e23ca8c1ce539e7401bcf0c7</pre>
-					<div class="actions" style="margin-top:16px"><a class="btn primary" href="https://github.com/neonmem-lab/neonmem-app/releases/download/server-v1.2.0/neonmem-server-1.2.0-windows-x64.zip">Download (.zip)</a></div>
+					<p>Unzip and run. 194 MB.</p>
+					<pre style="font-size:11.5px">sha256 cdad5938f98582a92f20c87efb048526
+       78fbd0279878dabed65663fbcfff90a0</pre>
+					<div class="actions" style="margin-top:16px"><a class="btn primary" href="https://github.com/neonmem-lab/neonmem-app/releases/download/server-v1.3.0/neonmem-server-1.3.0-windows-x64.zip">Download (.zip)</a></div>
 				</div>
 				<div class="card">
 					<p class="tag">Any system</p>
 					<h3>Portable</h3>
-					<p>Runs with Java 25 or later from <code>JAVA_HOME</code> or the PATH. 86 MB.</p>
-					<pre style="font-size:11.5px">sha256 2fff0040b9453ce9c36e05493ef3afe6
-       ba7e699383878a7251d1d4a3874b9f7f</pre>
-					<div class="actions" style="margin-top:16px"><a class="btn primary" href="https://github.com/neonmem-lab/neonmem-app/releases/download/server-v1.2.0/neonmem-server-1.2.0.zip">Download (.zip)</a></div>
+					<p>Runs with Java 25 or later from <code>JAVA_HOME</code> or the PATH. 158 MB.</p>
+					<pre style="font-size:11.5px">sha256 2fdd0d74899a5f0a44b33af7028f0f4a
+       0f2364319953aa3f7448704a030763f8</pre>
+					<div class="actions" style="margin-top:16px"><a class="btn primary" href="https://github.com/neonmem-lab/neonmem-app/releases/download/server-v1.3.0/neonmem-server-1.3.0.zip">Download (.zip)</a></div>
 				</div>
 			</div>
 			<h3 style="margin:44px 0 12px">Requirements</h3>
