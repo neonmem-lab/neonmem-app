@@ -39,7 +39,7 @@
 <main>
 	<section class="hero center">
 		<div class="wrap">
-			<a class="banner" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.3.4"><b>Neonmem Server 1.3.4</b>: many agents writing to one brain at the same time no longer fail. Release notes →</a>
+			<a class="banner" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.3.5"><b>Neonmem Server 1.3.5</b>: Claude Code sends each finished turn to the brain, which keeps its decisions. Release notes →</a>
 			<h1>Memory Server for AI Coding Agents</h1>
 			<p class="lead">Neonmem Server is a memory server that keeps a team's rules, decisions and dead ends, and gives them to coding agents before they act. Run it on a laptop, a shared machine or in your data centre.</p>
 			<div class="actions">
@@ -213,7 +213,7 @@
 			<h2>From the zip to a first answer</h2>
 			<p class="section-intro">The server runs on a laptop or on a shared machine. The full steps, with the first admin account and HTTPS, are in the <a href="/server/#get-started">quickstart</a>.</p>
 			<div class="quick">
-				<div class="card"><h3>1. Unzip and add the embedder</h3><p>The Windows zip carries its own Java runtime.</p><pre>cd neonmem-server-1.3.4
+				<div class="card"><h3>1. Unzip and add the embedder</h3><p>The Windows zip carries its own Java runtime.</p><pre>cd neonmem-server-1.3.5
 bin/model-install.sh</pre></div>
 				<div class="card"><h3>2. Start it and add an admin</h3><p>Port 7700 for HTTP, 7443 for HTTPS; brains in <code>data/</code>.</p><pre>bin/neonmem.sh
 bin/add-user.sh</pre></div>
@@ -248,10 +248,10 @@ bin/add-user.sh</pre></div>
 		<div class="wrap">
 			<h2>Latest releases</h2>
 			<ul class="releases">
+				<li><time datetime="2026-12-11">2026-12-11</time><span><b>Neonmem Server 1.3.5</b> — the Claude Code Stop hook sends each finished turn to the brain, which keeps the decisions, rules and dead ends in it; the transcript is not stored.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.3.5">Release notes</a></li>
 				<li><time datetime="2026-12-11">2026-12-11</time><span><b>Neonmem Server 1.3.4</b> — writes from many agents to one brain at the same time no longer fail with an error.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.3.4">Release notes</a></li>
 				<li><time datetime="2026-12-11">2026-12-11</time><span><b>Neonmem Server 1.3.3</b> — a decision in chat or in a document is labelled older when a later decision changes it; another service's or region's setting no longer replaces one; renames and region codes are followed.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.3.3">Release notes</a></li>
 				<li><time datetime="2026-12-09">2026-12-09</time><span><b>Neonmem Server 1.3.2</b> — a changed, replaced or reverted value is the one an answer gives, however the change was worded; the hooks and the bridge run on the bundled Java runtime.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.3.2">Release notes</a></li>
-				<li><time datetime="2026-12-08">2026-12-08</time><span><b>Neonmem Server 1.3.1</b> — a brain's reports no longer count questions asked of its child brains; a <code>cmd:</code> condition no longer matches inside hyphenated names.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/server-v1.3.1">Release notes</a></li>
 				<li><time datetime="2026-12-07">2026-12-07</time><span><b>Neonmem Workspace 1.6.0</b> — gpt-oss-20b as the local model; opens in the Agents window with project Summary, Memory and files beside the conversation; the model's reasoning shown as it thinks.</span><a class="notes" href="https://github.com/neonmem-lab/neonmem-app/releases/tag/v1.6.0">Release notes</a></li>			</ul>
 			<p style="margin-top:18px"><a href="https://github.com/neonmem-lab/neonmem-app/releases">All releases →</a></p>
 		</div>

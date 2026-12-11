@@ -232,6 +232,18 @@ Over the limit, HTTP answers 429 with `Retry-After` in seconds and the vector wi
 token buckets held in memory, so a restart refills them. Behind a proxy every sign-in comes from the proxy's
 address; limit sign-ins at the proxy as well. `0` turns a limit off.
 
+## Chat capture
+
+The Claude Code Stop hook sends each finished turn, the user's message and the agent's whole reply, to the brain the
+agent's token belongs to. The brain keeps the decisions, rules and dead ends it finds in the turn, each with its date,
+and drops the rest; the transcript is not stored. The reply is read from the transcript file when the server runs on the
+developer's machine, and from the hook's `reply` field otherwise. A turn without words of the user's (a background task
+finishing) is not sent. Captures run on one background thread, so the hook answers at once.
+
+| Setting | Default | What |
+|---|---|---|
+| `neonmem.hooks.capture-turns` | true | `false` keeps the hooks and stops sending turns |
+
 ## Audit
 
 `audit.log` records sign-ins, refusals, token issue and revocation, role changes, every write to a brain made

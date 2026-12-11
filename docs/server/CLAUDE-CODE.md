@@ -47,7 +47,7 @@ Each hook calls the tool's `hook` action. A server that does not answer costs th
 | The user's message | Points out a sentence that reads as a standing instruction, so the agent can record it |
 | Before a tool call | Shows a rule whose `when` matches the call; stops the call if the rule says `confirm` (once) or `block` (every time) |
 | After a failed call | Shows the recorded dead ends, procedures and fixes whose words match the error |
-| End of a turn | Stops the reply once if it asserts a claim recorded as ruled out, or asks the user a question the brain already answers |
+| End of a turn | Stops the reply once if it asserts a claim recorded as ruled out, or asks the user a question the brain already answers. Then sends the turn (the user's message and the reply) to the brain, which keeps the decisions, rules and dead ends in it and never stores the transcript. `neonmem.hooks.capture-turns=false` in `config/application.properties` turns this off |
 
 ## Rules that act
 
