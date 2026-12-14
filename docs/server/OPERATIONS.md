@@ -196,7 +196,7 @@ file is recorded in `manifest.json` with its SHA-256.
 
 | | |
 |---|---|
-| Daily server backup | `neonmem.backup.at=04:00` (blank turns it off): every brain, the accounts, the dynasties, the audit log |
+| Daily server backup | `neonmem.backup.at=04:00` (blank turns it off): every brain, the accounts, the dynasties, the audit log, the teams |
 | Kept | `neonmem.backup.keep=7` server backups, and 7 per brain |
 | Where | `neonmem.backup.dir`, default `<data>/backups`. **Point it at another disk.** |
 
@@ -219,7 +219,7 @@ reading that brain at the moment it is swapped may fail once.
 
 **Losing the whole server.** Install the server, put the master key back where it was configured, copy the
 contents of a server backup's directory into an empty data directory (`brains/*` to the top level,
-`process/`, `identity.enc`, `dynasties.json`, `audit.log` as they are), and start it.
+`process/`, `team/`, `identity.enc`, `dynasties.json`, `audit.log` as they are), and start it.
 
 ## Rate limits
 
@@ -243,6 +243,30 @@ finishing) is not sent. Captures run on one background thread, so the hook answe
 | Setting | Default | What |
 |---|---|---|
 | `neonmem.hooks.capture-turns` | true | `false` keeps the hooks and stops sending turns |
+
+## Neonmem Team
+
+A team of agents led by a person. Each seat has a name, a role, a model and a brain of its own, `<team>-<seat>`, a child
+of the team's brain: a seat reads the team's memories and rules after its own, and its hooks apply the team's rules to
+its calls. Team is off until a server admin turns it on in **Manage**; turning it off hides the Team tab again and keeps
+its data.
+
+- **Hire** a seat on the Team page; the answer carries a connect command for the agent's project folder
+  ([Claude Code](CLAUDE-CODE.md#with-neonmem-team-one-command)). The seat's **Connect** button gives a new code.
+- **The room** lists what needs the lead: a question a seat ended its turn with, a call a rule stopped, what a seat
+  recorded on purpose (to share with the team or keep in the seat), and a seat that never connected; then what happened
+  since the lead's last visit.
+- **Conversations**: each seat's sessions, read from its hooks, with secrets redacted.
+
+| Setting | Default | What |
+|---|---|---|
+| `neonmem.team.enabled` | false | the state of a server that has never been switched; once an admin switches Team in Manage, that choice holds |
+| Retention (Manage) | 90 days | how long saved conversations are kept |
+
+| Path | What | In a server backup |
+|---|---|---|
+| `team/` | teams, seats, the room's state, the switch | yes |
+| `team/conversations/<team>/<seat>/<session>.jsonl` | the saved conversations | no |
 
 ## Audit
 

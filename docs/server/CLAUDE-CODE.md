@@ -7,6 +7,25 @@ A brain on the server can serve as the project memory of Claude Code sessions. T
 
 Both files are in `claude-code/` in the server folder. Each is a single Java file that runs with `java <file>`. They need JDK 11 or later, and the server's own `runtime/bin/java` works.
 
+## With Neonmem Team: one command
+
+When Team is on and the agent sits in a team seat, the Team page gives a connect code when the seat is hired, and the seat's **Connect** button gives a new one. Run the two commands it shows in the project folder:
+
+```
+curl -O http://server:7700/download/NeonmemConnect.java
+java NeonmemConnect.java http://server:7700 K7QF-9XWD-3M
+```
+
+The code works once, for 15 minutes. The command:
+
+- gives the seat a new token, which ends the seat's previous token;
+- keeps the token in `~/.neonmem/seats/<server>_<team>-<seat>/token.txt`, outside the project, with the bridge and the session hook beside it;
+- adds the `neonmem` server to the project's `.mcp.json` and the seat's hooks, its model and the approval of that server to `.claude/settings.local.json`; servers, hooks and permissions already there are kept;
+- in a git repository, adds both files to `.gitignore` when it created them, because they name this machine's paths;
+- asks the seat's brain for its status with the new token.
+
+Then start Claude Code in the folder. The sections below describe the same set-up by hand.
+
 ## 1. An agent token
 
 In the console, open **Agent tokens**, and create a token for the brain with the role **writer**. A reader token can ask and receive hooks but cannot record anything. Keep the token out of files that are committed.
