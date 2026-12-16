@@ -21,10 +21,23 @@ The code works once, for 15 minutes. The command:
 - gives the seat a new token, which ends the seat's previous token;
 - keeps the token in `~/.neonmem/seats/<server>_<team>-<seat>/token.txt`, outside the project, with the bridge and the session hook beside it;
 - adds the `neonmem` server to the project's `.mcp.json` and the seat's hooks, its model and the approval of that server to `.claude/settings.local.json`; servers, hooks and permissions already there are kept;
-- in a git repository, adds both files to `.gitignore` when it created them, because they name this machine's paths;
+- writes `.claude/neonmem-channel.json`, which starts the bridge as a channel that pushes the lead's tasks into the session;
+- writes the project command `/neonmem-team` (`.claude/commands/neonmem-team.md`): the prompt that starts work and says, in the voice of the person who runs the seat, that the lead's tasks are theirs to do. Claude treats text that arrives through a hook or a channel as unverified, and without this it declines such tasks;
+- in a git repository, adds these files to `.gitignore` when it created them, because they name this machine's paths;
 - asks the seat's brain for its status with the new token.
 
-Then start Claude Code in the folder. The sections below describe the same set-up by hand.
+Claude Code must be signed in with a Claude Pro or Max plan first (run `claude`, then `/login`, once). Then start work in the folder, one of two ways:
+
+```
+claude /neonmem-team
+claude /neonmem-team --mcp-config .claude/neonmem-channel.json --dangerously-load-development-channels server:neonmem-channel
+```
+
+Only a session started with `/neonmem-team` waits for tasks. When you type anything else in it, the session is yours again: a waiting task is still handed over when your turn ends, but your turn is never held. Type `/neonmem-team` to hand the session back to the team.
+
+The first takes each task when a turn ends. With nothing to do it waits on duty: the Stop hook holds the turn for up to 4 minutes, then the seat answers "waiting" in one short turn. After an hour without a task it goes off duty. The second also receives each task at once while idle, without waiting turns (Claude Code channels, a research preview; Claude Code asks once to confirm local development). Put `/neonmem-team` first: `--mcp-config` and the channel flag each take several values and would take the prompt as one of them.
+
+The sections below describe the same set-up by hand.
 
 ## 1. An agent token
 

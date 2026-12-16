@@ -251,8 +251,15 @@ of the team's brain: a seat reads the team's memories and rules after its own, a
 its calls. Team is off until a server admin turns it on in **Manage**; turning it off hides the Team tab again and keeps
 its data.
 
-- **Hire** a seat on the Team page; the answer carries a connect command for the agent's project folder
-  ([Claude Code](CLAUDE-CODE.md#with-neonmem-team-one-command)). The seat's **Connect** button gives a new code.
+- **Hire** a seat on the Team page, one of three ways ([How a seat runs](SEAT-MODES.md)): *Claude subscription* runs
+  Claude Code on a person's computer, signed in with their Pro or Max plan, and the answer carries a connect command for
+  its project folder ([Claude Code](CLAUDE-CODE.md#with-neonmem-team-one-command)); *Claude API* and *Our model* run
+  the seat in this server and need an API key or our model in the console's Models section first. The seat's
+  **Connect** button gives a new code; **Move** changes the way it runs and keeps its brain.
+- **Tasks** are given on each seat's card and wait in its queue. A seat in this server starts the next one when it is
+  free. A Claude Code seat takes it when its turn ends, at once while it waits on duty, or the moment it arrives when
+  started with the channel. When its Claude stops on a usage limit or a lost sign-in, the room says so and offers
+  *Move to our model*.
 - **The room** lists what needs the lead: a question a seat ended its turn with, a call a rule stopped, what a seat
   recorded on purpose (to share with the team or keep in the seat), and a seat that never connected; then what happened
   since the lead's last visit.
@@ -262,10 +269,13 @@ its data.
 |---|---|---|
 | `neonmem.team.enabled` | false | the state of a server that has never been switched; once an admin switches Team in Manage, that choice holds |
 | Retention (Manage) | 90 days | how long saved conversations are kept |
+| `neonmem.team.duty-wait-seconds` | 240 | how long an idle Claude Code seat's Stop hook waits for a task before one short "waiting" turn |
+| `neonmem.team.duty-idle-minutes` | 60 | after this long without a task, a Claude Code seat goes off duty and its session may stop |
+| `neonmem.team.push-grace-seconds` | 20 | a task pushed through a channel and not confirmed by then goes over the Stop hook |
 
 | Path | What | In a server backup |
 |---|---|---|
-| `team/` | teams, seats, the room's state, the switch | yes |
+| `team/` | teams, seats, task queues, the room's state, the switch | yes |
 | `team/conversations/<team>/<seat>/<session>.jsonl` | the saved conversations | no |
 
 ## Audit
